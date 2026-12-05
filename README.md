@@ -4,12 +4,6 @@ Auroria Nodes is Auroria Productions’ fork of Phonon’s Minecraft town and na
 
 [Download the plugin JAR](https://github.com/Auroria-Productions/Auroria-Nodes/releases/download/v1.21-26.3-core-dev.5.11/milzzynodes.jar) · [Download the source kit](https://github.com/Auroria-Productions/Auroria-Nodes/releases/download/v1.21-26.3-core-dev.5.11/Auroria-Nodes-dev.5.11-Source.zip) · [Release notes](https://github.com/Auroria-Productions/Auroria-Nodes/releases/tag/v1.21-26.3-core-dev.5.11)
 
-## Offline NodesMap Atlas
-
-[Download the offline Atlas](https://raw.githubusercontent.com/Auroria-Productions/Auroria-Nodes/main/docs/downloads/Nodes-Atlas-website.zip) · [Browse the Atlas source](docs/atlas/)
-
-Extract the ZIP and open `docs/atlas/earth.html` to launch the Earth map editor. Open `docs/atlas/index.html` for the searchable command guide.
-
 ## What the core includes
 
 | System | In game |
