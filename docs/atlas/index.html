@@ -1,0 +1,3570 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Nodes Atlas · Command guide</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="atlas.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Nodes Atlas · Command guide</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#nodes-atlas" id="toc-nodes-atlas">Nodes Atlas</a>
+<ul>
+<li><a href="#milzzynodes-core" id="toc-milzzynodes-core">MilzzyNodes
+core</a>
+<ul>
+<li><a href="#towns-nations-and-travel"
+id="toc-towns-nations-and-travel">Towns, nations and travel</a></li>
+<li><a href="#diplomacy-and-war" id="toc-diplomacy-and-war">Diplomacy
+and war</a></li>
+<li><a href="#income-industry-and-trade"
+id="toc-income-industry-and-trade">Income, industry and trade</a></li>
+<li><a href="#chat-and-community" id="toc-chat-and-community">Chat and
+community</a></li>
+<li><a href="#rewards-and-statistics"
+id="toc-rewards-and-statistics">Rewards and statistics</a></li>
+<li><a href="#server-administration"
+id="toc-server-administration">Server administration</a></li>
+</ul></li>
+<li><a href="#core-staff" id="toc-core-staff">Core staff</a>
+<ul>
+<li><a href="#server-operations" id="toc-server-operations">Server
+operations</a></li>
+<li><a href="#residents-and-staff-tools"
+id="toc-residents-and-staff-tools">Residents and staff tools</a></li>
+<li><a href="#town-management" id="toc-town-management">Town
+management</a></li>
+<li><a href="#nations-and-diplomacy"
+id="toc-nations-and-diplomacy">Nations and diplomacy</a></li>
+<li><a href="#territories-war-and-rallies"
+id="toc-territories-war-and-rallies">Territories, war and
+rallies</a></li>
+<li><a href="#ports-outposts-and-mining-outposts"
+id="toc-ports-outposts-and-mining-outposts">Ports, outposts and mining
+outposts</a></li>
+<li><a href="#calendar-events-and-announcements"
+id="toc-calendar-events-and-announcements">Calendar events and
+announcements</a></li>
+<li><a href="#points-of-interest" id="toc-points-of-interest">Points of
+interest</a></li>
+<li><a href="#resident-skills" id="toc-resident-skills">Resident
+skills</a></li>
+<li><a href="#duel-arenas-and-kits" id="toc-duel-arenas-and-kits">Duel
+arenas and kits</a></li>
+<li><a href="#other-staff-commands" id="toc-other-staff-commands">Other
+staff commands</a></li>
+</ul></li>
+<li><a href="#nodes-extra" id="toc-nodes-extra">Nodes-Extra</a>
+<ul>
+<li><a href="#logistics-commands" id="toc-logistics-commands">Logistics
+commands</a></li>
+<li><a href="#government-commands"
+id="toc-government-commands">Government commands</a></li>
+</ul></li>
+<li><a href="#nodes-military" id="toc-nodes-military">Nodes Military</a>
+<ul>
+<li><a href="#players-and-citizens"
+id="toc-players-and-citizens">Players and citizens</a></li>
+<li><a href="#formations-and-command"
+id="toc-formations-and-command">Formations and command</a></li>
+<li><a href="#staff" id="toc-staff">Staff</a></li>
+</ul></li>
+<li><a href="#nodesmap-atlas" id="toc-nodesmap-atlas">NodesMap
+Atlas</a></li>
+<li><a href="#milzzsearoutes" id="toc-milzzsearoutes">MilzzSeaRoutes</a>
+<ul>
+<li><a href="#sailing-and-ship-controls"
+id="toc-sailing-and-ship-controls">Sailing and ship controls</a></li>
+<li><a href="#route-editor-and-native-nodes-ports"
+id="toc-route-editor-and-native-nodes-ports">Route editor and native
+Nodes ports</a></li>
+</ul></li>
+<li><a href="#credits" id="toc-credits">Credits</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<p id="offline-status" class="offline-status" role="status" hidden>Ready to use offline on this device.</p>
+<h1 id="nodes-atlas">Nodes Atlas</h1>
+<p><a href="earth.html" class="map-link">Open the offline Earth editor
+→</a></p>
+<p>Search the command reference for MilzzyNodes, Nodes-Extra, Nodes
+Military, NodesMap Atlas and MilzzSeaRoutes.</p>
+<p>Commands use <code>&lt;required&gt;</code>, <code>[optional]</code>,
+and <code>|</code> for choices. Omit the leading slash in the server
+console. Some features depend on the installed version, configuration
+and player permissions.</p>
+<p><label for="command-search">Search commands</label>
+<input id="command-search" type="search" placeholder="Try port, /nodesadmin, or depot" autocomplete="off"></p>
+<p id="match-count" role="status" hidden></p>
+
+<h2 id="milzzynodes-core">MilzzyNodes core</h2>
+<h3 id="towns-nations-and-travel">Towns, nations and travel</h3>
+<h4 id="town">town</h4>
+<p>Found a town, recruit residents, assign land and manage its
+income.</p>
+<p><strong>Aliases</strong> <code>/t</code><br />
+<strong>Entry permission</strong> <code>nodes.command.town</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/town [help]</code></td>
+<td>Show town information or help.</td>
+</tr>
+<tr class="even">
+<td><code>/town create &lt;name&gt;</code></td>
+<td>Found a town in the territory you are standing in. Also accepts
+new.</td>
+</tr>
+<tr class="odd">
+<td><code>/town delete</code></td>
+<td>Disband your town. Also accepts disband.</td>
+</tr>
+<tr class="even">
+<td><code>/town demote &lt;player&gt;</code></td>
+<td>Remove officer rank.</td>
+</tr>
+<tr class="odd">
+<td><code>/town leader &lt;player&gt;</code></td>
+<td>Transfer town leadership.</td>
+</tr>
+<tr class="even">
+<td><code>/town general &lt;promote|demote&gt; &lt;player&gt;</code></td>
+<td>Set a resident’s general rank.</td>
+</tr>
+<tr class="odd">
+<td><code>/town general list</code></td>
+<td>List your generals.</td>
+</tr>
+<tr class="even">
+<td><code>/town apply &lt;town&gt;</code></td>
+<td>Apply for membership. Also accepts join.</td>
+</tr>
+<tr class="odd">
+<td><code>/town invite &lt;player&gt;</code></td>
+<td>Invite a player.</td>
+</tr>
+<tr class="even">
+<td><code>/town accept [player]</code></td>
+<td>Accept an invitation or a resident’s application.</td>
+</tr>
+<tr class="odd">
+<td><code>/town deny [player]</code></td>
+<td>Decline an invitation or application. Also accepts reject.</td>
+</tr>
+<tr class="even">
+<td><code>/town leave</code></td>
+<td>Leave your town.</td>
+</tr>
+<tr class="odd">
+<td><code>/town kick &lt;player&gt;</code></td>
+<td>Remove a resident.</td>
+</tr>
+<tr class="even">
+<td><code>/town spawn [outpost]</code></td>
+<td>Travel to your town or an outpost.</td>
+</tr>
+<tr class="odd">
+<td><code>/town setspawn</code></td>
+<td>Record your current location as the town spawn.</td>
+</tr>
+<tr class="even">
+<td><code>/town list</code></td>
+<td>List towns.</td>
+</tr>
+<tr class="odd">
+<td><code>/town info [town]</code></td>
+<td>Inspect a town.</td>
+</tr>
+<tr class="even">
+<td><code>/town online [town]</code></td>
+<td>List online residents.</td>
+</tr>
+<tr class="odd">
+<td><code>/town onlinetop</code></td>
+<td>Rank towns by online population.</td>
+</tr>
+<tr class="even">
+<td><code>/town color &lt;r&gt; &lt;g&gt; &lt;b&gt;</code></td>
+<td>Set the town’s map colour. Use random to pick one.</td>
+</tr>
+<tr class="odd">
+<td><code>/town claim</code></td>
+<td>Claim the territory underfoot.</td>
+</tr>
+<tr class="even">
+<td><code>/town unclaim</code></td>
+<td>Release the territory underfoot.</td>
+</tr>
+<tr class="odd">
+<td><code>/town transfer &lt;territoryId&gt; &lt;town&gt;</code></td>
+<td>Transfer a territory to another town.</td>
+</tr>
+<tr class="even">
+<td><code>/town capital</code></td>
+<td>Move the town’s home territory.</td>
+</tr>
+<tr class="odd">
+<td><code>/town annex</code></td>
+<td>Annex an occupied territory under the configured war rules.</td>
+</tr>
+<tr class="even">
+<td><code>/town income</code></td>
+<td>Open town income storage.</td>
+</tr>
+<tr class="odd">
+<td><code>/town prefix [player] &lt;text|remove&gt;</code></td>
+<td>Set or clear a resident’s prefix.</td>
+</tr>
+<tr class="even">
+<td><code>/town suffix [player] &lt;text|remove&gt;</code></td>
+<td>Set or clear a resident’s suffix.</td>
+</tr>
+<tr class="odd">
+<td><code>/town rename &lt;name&gt;</code></td>
+<td>Rename the town.</td>
+</tr>
+<tr class="even">
+<td><code>/town map</code></td>
+<td>View the world map in game.</td>
+</tr>
+<tr class="odd">
+<td><code>/town minimap</code></td>
+<td>Toggle the sidebar map.</td>
+</tr>
+<tr class="even">
+<td><code>/town permissions &lt;type&gt; &lt;group&gt; &lt;allow|deny&gt;</code></td>
+<td>Set town access rules. Also accepts perms.</td>
+</tr>
+<tr class="odd">
+<td><code>/town protect [show]</code></td>
+<td>Toggle chest protection mode or display protected chests.</td>
+</tr>
+<tr class="even">
+<td><code>/town trust &lt;player&gt;</code></td>
+<td>Add a trusted resident.</td>
+</tr>
+<tr class="odd">
+<td><code>/town untrust &lt;player&gt;</code></td>
+<td>Remove trust.</td>
+</tr>
+<tr class="even">
+<td><code>/town outpost apply &lt;name&gt;</code></td>
+<td>Request an outpost in the current territory.</td>
+</tr>
+<tr class="odd">
+<td><code>/town outpost list</code></td>
+<td>List the town’s outposts.</td>
+</tr>
+<tr class="even">
+<td><code>/town outpost setspawn</code></td>
+<td>Record the outpost spawn.</td>
+</tr>
+<tr class="odd">
+<td><code>/town market [arguments...]</code></td>
+<td>Open the town market or use the market actions listed under
+nemarket.</td>
+</tr>
+<tr class="even">
+<td><code>/town pointshop</code></td>
+<td>Open the town points shop.</td>
+</tr>
+<tr class="odd">
+<td><code>/town contracts</code></td>
+<td>Open the contracts menu. Also accepts contract.</td>
+</tr>
+<tr class="even">
+<td><code>/town fly</code></td>
+<td>Toggle flight within your town, subject to permission.</td>
+</tr>
+<tr class="odd">
+<td><code>/town plot &lt;action&gt; [arguments...]</code></td>
+<td>Use the plot commands listed under plot.</td>
+</tr>
+<tr class="even">
+<td><code>/town leaderlaunch</code></td>
+<td>Show the staff-managed Leader Launch rules.</td>
+</tr>
+<tr class="odd">
+<td><code>/town announce &lt;message&gt;</code></td>
+<td>Send a title announcement to town members.</td>
+</tr>
+<tr class="even">
+<td><code>/town point &lt;n&gt;</code></td>
+<td>Set a rally beam for town members. Also accepts rally.</td>
+</tr>
+<tr class="odd">
+<td><code>/town pointdisable</code></td>
+<td>Toggle whether you see town rally markers.</td>
+</tr>
+<tr class="even">
+<td><code>/town pvp [on|off]</code></td>
+<td>Inspect or set the town PvP switch.</td>
+</tr>
+<tr class="odd">
+<td><code>/town supply</code></td>
+<td>Inspect the town’s supply-line status.</td>
+</tr>
+<tr class="even">
+<td><code>/town fortify [upgrade|info|status]</code></td>
+<td>Upgrade or inspect the current territory’s fortification.</td>
+</tr>
+<tr class="odd">
+<td><code>/town fortify treasury</code></td>
+<td>Inspect fortification material reserves.</td>
+</tr>
+<tr class="even">
+<td><code>/town fortify deposit [amount]</code></td>
+<td>Deposit the held material.</td>
+</tr>
+<tr class="odd">
+<td><code>/town fortify withdraw &lt;material&gt; &lt;amount&gt;</code></td>
+<td>Withdraw materials from the reserve.</td>
+</tr>
+<tr class="even">
+<td><code>/town rp &lt;message&gt;</code></td>
+<td>Send a local roleplay message.</td>
+</tr>
+<tr class="odd">
+<td><code>/town waypoint</code></td>
+<td>Request a waypoint through the configured integration.</td>
+</tr>
+<tr class="even">
+<td><code>/town bank</code></td>
+<td>Inspect the town treasury.</td>
+</tr>
+<tr class="odd">
+<td><code>/town deposit &lt;amount&gt;</code></td>
+<td>Deposit into the town treasury.</td>
+</tr>
+<tr class="even">
+<td><code>/town withdraw &lt;amount&gt;</code></td>
+<td>Withdraw from the treasury as town leadership.</td>
+</tr>
+<tr class="odd">
+<td><code>/town plotbank &lt;plot&gt; [deposit|withdraw &lt;amount&gt;]</code></td>
+<td>View or use a plot account.</td>
+</tr>
+<tr class="even">
+<td><code>/town levy &lt;amount&gt;</code></td>
+<td>Bill each resident the specified amount.</td>
+</tr>
+<tr class="odd">
+<td><code>/town bills [pay &lt;id&gt;]</code></td>
+<td>List outstanding bills or pay a bill.</td>
+</tr>
+<tr class="even">
+<td><code>/town plotupkeep &lt;plot&gt; &lt;amount&gt;</code></td>
+<td>Set upkeep for a plot.</td>
+</tr>
+<tr class="odd">
+<td><code>/town promote &lt;player&gt;</code></td>
+<td>Appoint a town officer.</td>
+</tr>
+<tr class="even">
+<td><code>/town officer &lt;player&gt;</code></td>
+<td>Toggle officer status for a resident.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="nation">nation</h4>
+<p>Unite towns, choose a capital, make subject agreements and set
+taxes.</p>
+<p><strong>Aliases</strong> <code>/n</code><br />
+<strong>Entry permission</strong> <code>nodes.command.nation</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nation delete</code></td>
+<td>Delete your nation.</td>
+</tr>
+<tr class="even">
+<td><code>/nation leave</code></td>
+<td>Leave your nation.</td>
+</tr>
+<tr class="odd">
+<td><code>/nation accept</code></td>
+<td>Accept a nation invite.</td>
+</tr>
+<tr class="even">
+<td><code>/nation deny</code></td>
+<td>Deny a nation invite.</td>
+</tr>
+<tr class="odd">
+<td><code>/nation list</code></td>
+<td>List all nations.</td>
+</tr>
+<tr class="even">
+<td><code>/nation info [nation]</code></td>
+<td>View nation details.</td>
+</tr>
+<tr class="odd">
+<td><code>/nation online [nation]</code></td>
+<td>View online players.</td>
+</tr>
+<tr class="even">
+<td><code>/nation spawn [town]</code></td>
+<td>Teleport to a town in your nation.</td>
+</tr>
+<tr class="odd">
+<td><code>/nation announce &lt;text&gt;</code></td>
+<td>Broadcast title to nation members.</td>
+</tr>
+<tr class="even">
+<td><code>/nation [help]</code></td>
+<td>Show your nation or list commands.</td>
+</tr>
+<tr class="odd">
+<td><code>/nation onlinetop</code></td>
+<td>Rank nations by online population.</td>
+</tr>
+<tr class="even">
+<td><code>/nation subjects</code></td>
+<td>Show your nation’s overlord, vassals, tributaries and rates.</td>
+</tr>
+<tr class="odd">
+<td><code>/nation vassal &lt;offer|accept|decline|release|break&gt; &lt;nation&gt; [resourcePercent] [economyPercent]</code></td>
+<td>Negotiate or end a vassal agreement. The rates apply when offering
+terms.</td>
+</tr>
+<tr class="even">
+<td><code>/nation tributary &lt;offer|accept|decline|release|break&gt; &lt;nation&gt; [resourcePercent] [economyPercent]</code></td>
+<td>Negotiate or end a tributary agreement.</td>
+</tr>
+<tr class="odd">
+<td><code>/nation bank</code></td>
+<td>Inspect the national treasury.</td>
+</tr>
+<tr class="even">
+<td><code>/nation deposit &lt;amount&gt;</code></td>
+<td>Deposit into the treasury.</td>
+</tr>
+<tr class="odd">
+<td><code>/nation withdraw &lt;amount&gt;</code></td>
+<td>Withdraw as national leadership.</td>
+</tr>
+<tr class="even">
+<td><code>/nation tax &lt;resources|economy&gt; &lt;percent&gt;</code></td>
+<td>Set a national tax rate.</td>
+</tr>
+<tr class="odd">
+<td><code>/nation create &lt;name&gt;</code></td>
+<td>Create a nation (town leader only).</td>
+</tr>
+<tr class="even">
+<td><code>/nation invite &lt;town&gt;</code></td>
+<td>Invite a town to your nation.</td>
+</tr>
+<tr class="odd">
+<td><code>/nation capital &lt;town&gt;</code></td>
+<td>Set the nation capital.</td>
+</tr>
+<tr class="even">
+<td><code>/nation color &lt;r&gt; &lt;g&gt; &lt;b&gt;</code></td>
+<td>Set nation color on map.</td>
+</tr>
+<tr class="odd">
+<td><code>/nation rename &lt;name&gt;</code></td>
+<td>Rename your nation.</td>
+</tr>
+</tbody>
+</table>
+<p>The command also accepts <code>new</code> for <code>create</code>,
+<code>disband</code> for <code>delete</code>, <code>reject</code> for
+<code>deny</code>, and <code>annonce</code> for
+<code>announce</code>.</p>
+<h4 id="vassal">vassal</h4>
+<p>Start a revolt against your nation’s overlord.</p>
+<p><strong>Aliases</strong> <code>/vassals</code><br />
+<strong>Entry permission</strong> <code>nodes.command.nation</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/vassal revolt</code></td>
+<td>Seek independence from your overlord under the configured
+cooldown.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="plot">plot</h4>
+<p>Select blocks, create plots, transfer ownership and set access
+rules.</p>
+<p><strong>Aliases</strong> <code>/p</code><br />
+<strong>Entry permission</strong> <code>nodes.command.plot</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/plot select</code></td>
+<td>toggle selection mode, then left/right click blocks.</td>
+</tr>
+<tr class="even">
+<td><code>/plot create &lt;name&gt;</code></td>
+<td>create plot.</td>
+</tr>
+<tr class="odd">
+<td><code>/plot delete &lt;name&gt;</code></td>
+<td>delete plot.</td>
+</tr>
+<tr class="even">
+<td><code>/plot owner &lt;plot&gt; &lt;player&gt;</code></td>
+<td>set owner.</td>
+</tr>
+<tr class="odd">
+<td><code>/plot permissions &lt;plot&gt; &lt;type&gt; &lt;group|player&gt; &lt;allow|deny&gt;</code></td>
+<td>Set a plot access rule. Also accepts permission.</td>
+</tr>
+<tr class="even">
+<td><code>/plot list player &lt;name&gt;</code></td>
+<td>list player plots.</td>
+</tr>
+<tr class="odd">
+<td><code>/plot list town|all</code></td>
+<td>list town/all plots.</td>
+</tr>
+<tr class="even">
+<td><code>/plot near</code></td>
+<td>show nearby plot.</td>
+</tr>
+<tr class="odd">
+<td><code>/plot info &lt;name&gt;</code></td>
+<td>plot details.</td>
+</tr>
+<tr class="even">
+<td><code>/plot show</code></td>
+<td>show plot borders with particles for 5 seconds.</td>
+</tr>
+<tr class="odd">
+<td><code>/plot help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<p>The town form is <code>/town plot …</code>. Types include build,
+destroy, interact, chests, items and all. A rule may target a role or a
+specific player.</p>
+<h4 id="port">port</h4>
+<p>Travel by port, apply for a port and change access or fees.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.port</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/port help</code></td>
+<td>List port commands.</td>
+</tr>
+<tr class="even">
+<td><code>/port list</code></td>
+<td>List ports.</td>
+</tr>
+<tr class="odd">
+<td><code>/port info &lt;name&gt;</code></td>
+<td>Inspect a port.</td>
+</tr>
+<tr class="even">
+<td><code>/port warp &lt;destination&gt;</code></td>
+<td>Travel to a port.</td>
+</tr>
+<tr class="odd">
+<td><code>/port apply &lt;name&gt;</code></td>
+<td>Submit a port application. Also accepts request.</td>
+</tr>
+<tr class="even">
+<td><code>/port allow &lt;ally|neutral|enemy&gt; &lt;true|false&gt;</code></td>
+<td>Set access for that relation.</td>
+</tr>
+<tr class="odd">
+<td><code>/port fee &lt;ally|neutral|enemy&gt; &lt;amount&gt;</code></td>
+<td>Set a port fee for that relation.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="player">player</h4>
+<p>Look up a resident.</p>
+<p><strong>Aliases</strong> <code>/p</code><br />
+<strong>Entry permission</strong> <code>nodes.command.player</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/player [name]</code></td>
+<td>Inspect yourself or a named resident.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="territory">territory</h4>
+<p>Inspect the territory underfoot or by ID.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong>
+<code>nodes.command.territory</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/territory [id]</code></td>
+<td>Inspect your current territory or look one up by ID.</td>
+</tr>
+</tbody>
+</table>
+<p>Coordinates in territory files are chunk coordinates. The in-game
+lookup takes a territory ID.</p>
+<h4 id="nodes">nodes</h4>
+<p>Look up resources, territories, towns, nations, players and war
+information.</p>
+<p><strong>Aliases</strong> <code>/nd</code><br />
+<strong>Entry permission</strong> <code>nodes.command.nodes</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodes [help]</code></td>
+<td>Show the general information commands.</td>
+</tr>
+<tr class="even">
+<td><code>/nodes resource [name]</code></td>
+<td>List resource nodes or inspect one.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodes territory [id]</code></td>
+<td>Inspect a territory.</td>
+</tr>
+<tr class="even">
+<td><code>/nodes town [name]</code></td>
+<td>Inspect a town or list towns. Also accepts towns.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodes nation [name]</code></td>
+<td>Inspect a nation or list nations. Also accepts nations.</td>
+</tr>
+<tr class="even">
+<td><code>/nodes player [name]</code></td>
+<td>Look up a resident. Also accepts players.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodes war</code></td>
+<td>Inspect the war state.</td>
+</tr>
+<tr class="even">
+<td><code>/nodes miningoutposts</code></td>
+<td>Show mining outpost waypoints.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodes options [arguments...]</code></td>
+<td>Use the preferences menu and settings under noptions.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="noptions">noptions</h4>
+<p>Set minimap orientation, chat preference and battle
+notifications.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.options</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/noptions [help]</code></td>
+<td>Show your minimap and chat settings.</td>
+</tr>
+<tr class="even">
+<td><code>/noptions orientation &lt;north|forward&gt;</code></td>
+<td>Choose minimap orientation.</td>
+</tr>
+<tr class="odd">
+<td><code>/noptions chat &lt;global|town|nation|ally|local&gt;</code></td>
+<td>Set your default chat channel.</td>
+</tr>
+<tr class="even">
+<td><code>/noptions attackmessages &lt;all|town|nation|ally|warzone|captures&gt;</code></td>
+<td>Filter attack notices.</td>
+</tr>
+<tr class="odd">
+<td><code>/noptions capturemessages &lt;title|chat&gt;</code></td>
+<td>Choose how capture notices appear.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="map">map</h4>
+<p>Open the discoveries menu and display an earned exploration
+title.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.map</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/map</code></td>
+<td>Places you have discovered and what is left to find.</td>
+</tr>
+<tr class="even">
+<td><code>/map title &lt;name&gt;</code></td>
+<td>Show an earned title in chat.</td>
+</tr>
+<tr class="odd">
+<td><code>/map title none</code></td>
+<td>Remove your title.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="diplomacy-and-war">Diplomacy and war</h3>
+<h4 id="ally">ally</h4>
+<p>Offer or accept an alliance.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.ally</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/ally &lt;town|nation&gt;</code></td>
+<td>Offer or accept an alliance with the named town or nation.</td>
+</tr>
+<tr class="even">
+<td><code>/ally help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="unally">unally</h4>
+<p>End an alliance.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.unally</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/unally &lt;town|nation&gt;</code></td>
+<td>Break the alliance with that town or nation.</td>
+</tr>
+<tr class="even">
+<td><code>/unally help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="war">war</h4>
+<p>Declare war or join a participating side.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.war</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/war &lt;town|nation&gt;</code></td>
+<td>Declare war subject to server diplomacy rules.</td>
+</tr>
+<tr class="even">
+<td><code>/war join &lt;war-id&gt; &lt;attackers|defenders&gt;</code></td>
+<td>Join an existing war on one side.</td>
+</tr>
+<tr class="odd">
+<td><code>/war help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<p>The active war mode determines which declaration and reinforcement
+rules apply. Staff start one-life key-point battles through
+<code>/keywar</code>.</p>
+<h4 id="peace">peace</h4>
+<p>Offer peace or negotiate surrender.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.peace</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/peace &lt;town|nation&gt;</code></td>
+<td>Offer or accept peace.</td>
+</tr>
+<tr class="even">
+<td><code>/peace surrender &lt;enemy&gt; [conquer|plunder]</code></td>
+<td>Surrender to an enemy under the configured settlement rules.</td>
+</tr>
+<tr class="odd">
+<td><code>/peace help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="truce">truce</h4>
+<p>View current truces and their remaining time.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.truce</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/truce</code></td>
+<td>See active truces and their remaining duration.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="warzone">warzone</h4>
+<p>Inspect a warzone or open its administration menu.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.warzone</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/warzone [name]</code></td>
+<td>List warzones or inspect one. In-game administrators can open the
+management menu.</td>
+</tr>
+<tr class="even">
+<td><code>/warzone edit [name]</code></td>
+<td>Open the warzone management interface in game.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="captime">captime</h4>
+<p>Show a node’s chunk capture time.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.captime</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/captime [nodeId]</code></td>
+<td>Show the time to capture a node’s chunk.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="captimes">captimes</h4>
+<p>Use the same capture-time lookup as /captime.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong>
+<code>nodes.command.captimes</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/captimes [nodeId]</code></td>
+<td>Use the same lookup as captime.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="keywar">keywar</h4>
+<p>Propose, join, referee and conclude one-life key-point battles.</p>
+<p><strong>Aliases</strong> <code>/kpwar</code>,
+<code>/keypointwar</code><br />
+<strong>Entry permission</strong> <code>nodes.command.keywar</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/keywar help</code></td>
+<td>List battle commands.</td>
+</tr>
+<tr class="even">
+<td><code>/keywar create &lt;war&gt; &lt;attackerNation&gt; &lt;defenderNation&gt;</code></td>
+<td>Staff create a war between two Nodes nations.</td>
+</tr>
+<tr class="odd">
+<td><code>/keywar point &lt;war&gt; &lt;name&gt; [radius]</code></td>
+<td>Propose a key point at your position as an eligible leader.</td>
+</tr>
+<tr class="even">
+<td><code>/keywar enlist &lt;war&gt; &lt;point&gt;</code></td>
+<td>Enlist for that battle. Also accepts join.</td>
+</tr>
+<tr class="odd">
+<td><code>/keywar leave &lt;war&gt; &lt;point&gt;</code></td>
+<td>Leave setup or abandon an active battle.</td>
+</tr>
+<tr class="even">
+<td><code>/keywar roster &lt;war&gt; &lt;point&gt; &lt;add|remove&gt; &lt;player&gt; [attackers|defenders]</code></td>
+<td>Staff edit the setup roster.</td>
+</tr>
+<tr class="odd">
+<td><code>/keywar start &lt;war&gt; &lt;point&gt;</code></td>
+<td>Staff start the battle.</td>
+</tr>
+<tr class="even">
+<td><code>/keywar status [war]</code></td>
+<td>List wars or inspect a war’s points. Also accepts list.</td>
+</tr>
+<tr class="odd">
+<td><code>/keywar resolve &lt;war&gt; &lt;point&gt; &lt;attackers|defenders|draw&gt;</code></td>
+<td>Staff record the result. Also accepts finish.</td>
+</tr>
+<tr class="even">
+<td><code>/keywar ceasefire &lt;war&gt; &lt;point&gt;</code></td>
+<td>Register one side’s agreement to stop fighting.</td>
+</tr>
+<tr class="odd">
+<td><code>/keywar terms &lt;war&gt; &lt;point&gt; &lt;agreement...&gt;</code></td>
+<td>Staff record a negotiated peace settlement.</td>
+</tr>
+</tbody>
+</table>
+<p>Both <code>war.enabled</code> and
+<code>war.keyPointWars.enabled</code> must be enabled. A fallen
+participant respawns with war sickness and stays eliminated from that
+battle. The default sickness duration is 600 seconds. Staff record the
+result and peace terms. Land and town ownership stay under staff
+control.</p>
+<h4 id="surrender">surrender</h4>
+<p>Move your town into another nation through surrender.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong>
+<code>nodes.command.surrender</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/surrender &lt;nation&gt;</code></td>
+<td>Start the town’s surrender to a named nation.</td>
+</tr>
+<tr class="even">
+<td><code>/surrender confirm</code></td>
+<td>Confirm the pending surrender.</td>
+</tr>
+<tr class="odd">
+<td><code>/surrender cancel</code></td>
+<td>Withdraw the request.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="raid">raid</h4>
+<p>Start, inspect or cancel a territory raid.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.raid</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/raid &lt;town&gt; &lt;territoryId&gt;</code></td>
+<td>Start a raid (officer/leader).</td>
+</tr>
+<tr class="even">
+<td><code>/raid status</code></td>
+<td>List active raids.</td>
+</tr>
+<tr class="odd">
+<td><code>/raid cancel</code></td>
+<td>Cancel your raid during prep.</td>
+</tr>
+<tr class="even">
+<td><code>/raid help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="income-industry-and-trade">Income, industry and trade</h3>
+<h4 id="neincome">neincome</h4>
+<p>Inspect the sources of a town’s resource income.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.town</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/neincome info</code></td>
+<td>Display a breakdown of your town’s income. Running the bare command
+opens the same breakdown.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="nemarket">nemarket</h4>
+<p>Trade town-market listings, set sanctions and collect sale
+proceeds.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.town</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nemarket</code></td>
+<td>Browse the market in your current territory.</td>
+</tr>
+<tr class="even">
+<td><code>/nemarket add &lt;price&gt; &lt;currency&gt; [qty]</code></td>
+<td>List held item.</td>
+</tr>
+<tr class="odd">
+<td><code>/nemarket info</code></td>
+<td>Your town's market stats.</td>
+</tr>
+<tr class="even">
+<td><code>/nemarket tax &lt;set|remove|info&gt; [rate]</code></td>
+<td>Manage tax (leaders).</td>
+</tr>
+<tr class="odd">
+<td><code>/nemarket sanction &lt;town&gt; &lt;block|price&gt; [mult]</code></td>
+<td>Sanction a town (leaders).</td>
+</tr>
+<tr class="even">
+<td><code>/nemarket unsanction &lt;town&gt;</code></td>
+<td>Remove sanction (leaders).</td>
+</tr>
+<tr class="odd">
+<td><code>/nemarket sanctions</code></td>
+<td>List active sanctions.</td>
+</tr>
+<tr class="even">
+<td><code>/nemarket gdp</code></td>
+<td>GDP leaderboard.</td>
+</tr>
+<tr class="odd">
+<td><code>/nemarket listings</code></td>
+<td>View your active listings.</td>
+</tr>
+<tr class="even">
+<td><code>/nemarket cancel &lt;#&gt;</code></td>
+<td>Cancel a listing by number.</td>
+</tr>
+<tr class="odd">
+<td><code>/nemarket mailbox [check|redeem]</code></td>
+<td>Collect offline sale payments.</td>
+</tr>
+<tr class="even">
+<td><code>/nemarket help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>sell</code> spelling also lists the held item for sale,
+using the same arguments as <code>add</code>.</p>
+<h4 id="refinery">refinery</h4>
+<p>Inspect recipes and operate the refinery assigned to a territory.</p>
+<p><strong>Aliases</strong> <code>/rf</code>,
+<code>/refineries</code><br />
+<strong>Entry permission</strong>
+<code>nodes.command.refinery</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/refinery</code></td>
+<td>Open the refinery assigned to the territory underfoot.</td>
+</tr>
+<tr class="even">
+<td><code>/refinery help</code></td>
+<td>Show active refinery commands.</td>
+</tr>
+<tr class="odd">
+<td><code>/refinery recipe [name]</code></td>
+<td>List recipe names or inspect a recipe.</td>
+</tr>
+<tr class="even">
+<td><code>/refinery type [name]</code></td>
+<td>List refinery types or inspect one.</td>
+</tr>
+<tr class="odd">
+<td><code>/refinery reload &lt;config|world&gt;</code></td>
+<td>Staff reload recipe configuration or territory definitions.</td>
+</tr>
+<tr class="even">
+<td><code>/refinery save</code></td>
+<td>Staff save refinery state.</td>
+</tr>
+</tbody>
+</table>
+<p>This release runs the territory-based Phonon refinery. Assign
+refinery types through world and resource definitions. Operators can
+inspect types and recipes before reloading them.</p>
+<h4 id="miningtower">miningtower</h4>
+<p>Submit a town mining tower and review submissions.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong>
+<code>nodesextensions.miningtower.submit</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/miningtower [help]</code></td>
+<td>Show the submission and review commands.</td>
+</tr>
+<tr class="even">
+<td><code>/miningtower submit</code></td>
+<td>Submit a town tower for rating.</td>
+</tr>
+<tr class="odd">
+<td><code>/miningtower info</code></td>
+<td>View your town’s tower information.</td>
+</tr>
+<tr class="even">
+<td><code>/miningtower pending</code></td>
+<td>Staff review submissions.</td>
+</tr>
+<tr class="odd">
+<td><code>/miningtower delete &lt;town&gt;</code></td>
+<td>Staff remove the town’s tower.</td>
+</tr>
+<tr class="even">
+<td><code>/miningtower reload</code></td>
+<td>Staff reload the tower configuration.</td>
+</tr>
+<tr class="odd">
+<td><code>/miningtower cooldown &lt;remove|check&gt; &lt;town&gt;</code></td>
+<td>Clear or inspect the submission cooldown.</td>
+</tr>
+<tr class="even">
+<td><code>/miningtower cooldown add &lt;town&gt; &lt;hours&gt;</code></td>
+<td>Set the cooldown.</td>
+</tr>
+</tbody>
+</table>
+<p>This command manages town submissions and ratings. Its submission and
+rating permissions are separate.</p>
+<h4 id="miningtowerdebug">miningtowerdebug</h4>
+<p>Inspect your town’s approved tower, tier and applied bonuses.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong>
+<code>nodesextensions.miningtower.rate</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/miningtowerdebug</code></td>
+<td>Inspect your town’s approved tower, tier and bonus in game.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="resourcetower">resourcetower</h4>
+<p>List, place or remove resource-producing towers.</p>
+<p><strong>Aliases</strong> <code>/mt</code><br />
+<strong>Entry permission</strong>
+<code>nodes.command.miningtower</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/resourcetower list</code></td>
+<td>List mining towers.</td>
+</tr>
+<tr class="even">
+<td><code>/resourcetower create &lt;id&gt; &lt;cooldown&gt; &lt;item&gt; &lt;amount&gt; [item amount ...]</code></td>
+<td>Create a tower at your feet (cooldown e.g. 30m, 3h).</td>
+</tr>
+<tr class="odd">
+<td><code>/resourcetower remove &lt;id&gt;</code></td>
+<td>Remove a tower.</td>
+</tr>
+<tr class="even">
+<td><code>/resourcetower help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<p>The placement action also accepts <code>place</code>. Removal accepts
+<code>delete</code>. Some legacy help still prints the spelling
+<code>/miningtower</code> for these actions. Use
+<code>/resourcetower</code> or <code>/mt</code> for resource-producing
+towers.</p>
+<h4 id="economy">economy</h4>
+<p>Manage accounts, loans, trade routes, infrastructure and the
+exchange.</p>
+<p><strong>Aliases</strong> <code>/ne</code><br />
+<strong>Entry permission</strong> <code>nodes.command.economy</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/economy balance &lt;account&gt;</code></td>
+<td>Balance and your wallet.</td>
+</tr>
+<tr class="even">
+<td><code>/economy deposit &lt;account&gt; &lt;amount&gt;</code></td>
+<td>Wallet to account.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy withdraw &lt;account&gt; &lt;amount&gt;</code></td>
+<td>Account to wallet.</td>
+</tr>
+<tr class="even">
+<td><code>/economy pay &lt;account&gt; &lt;player&gt; &lt;amount&gt;</code></td>
+<td>Pay a player's bank.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy history &lt;account&gt;</code></td>
+<td>Latest 20 records.</td>
+</tr>
+<tr class="even">
+<td><code>/economy business create &lt;name&gt;</code></td>
+<td>Open a business account.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy menu</code></td>
+<td>Open the economy menu.</td>
+</tr>
+<tr class="even">
+<td><code>/economy prices</code></td>
+<td>What the server buys.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy sell hand|all|town</code></td>
+<td>Sell items to the server (town: stored income, to the
+treasury).</td>
+</tr>
+<tr class="even">
+<td><code>/economy top [players|nations|towns]</code></td>
+<td>Richest lists.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy stock</code></td>
+<td>Your nation's trade resources.</td>
+</tr>
+<tr class="even">
+<td><code>/economy</code></td>
+<td>Open the economy menu.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy market mine</code></td>
+<td>Show your listings.</td>
+</tr>
+<tr class="even">
+<td><code>/economy market sell &lt;price&gt;</code></td>
+<td>Offer the held stack for sale.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy market buy &lt;id&gt;</code></td>
+<td>Buy a listing.</td>
+</tr>
+<tr class="even">
+<td><code>/economy market cancel &lt;id&gt;</code></td>
+<td>Withdraw a listing.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy shop list [page]</code></td>
+<td>Show the exchange catalogue.</td>
+</tr>
+<tr class="even">
+<td><code>/economy shop &lt;buy|sell&gt; &lt;material&gt; &lt;amount&gt;</code></td>
+<td>Trade with the server exchange.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy route list</code></td>
+<td>View trade routes.</td>
+</tr>
+<tr class="even">
+<td><code>/economy route offer &lt;buyer-nation&gt; &lt;material&gt; &lt;quantity&gt; &lt;total-price&gt; &lt;interval-minutes&gt;</code></td>
+<td>Propose a recurring export.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy route accept &lt;id&gt;</code></td>
+<td>Accept an incoming trade offer.</td>
+</tr>
+<tr class="even">
+<td><code>/economy route cancel &lt;id&gt;</code></td>
+<td>End a route or withdraw the offer.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy loan request &lt;account&gt; &lt;amount&gt;</code></td>
+<td>Apply to borrow funds.</td>
+</tr>
+<tr class="even">
+<td><code>/economy loan list &lt;account&gt;</code></td>
+<td>List loans for the account.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy loan repay &lt;account&gt; &lt;loan-id&gt; &lt;amount&gt;</code></td>
+<td>Repay debt.</td>
+</tr>
+<tr class="even">
+<td><code>/economy infra list</code></td>
+<td>See national infrastructure and upkeep.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy infra pay &lt;id&gt;</code></td>
+<td>Pay infrastructure arrears.</td>
+</tr>
+<tr class="even">
+<td><code>/economy market list [page]</code></td>
+<td>Show market listings.</td>
+</tr>
+<tr class="odd">
+<td><code>/economy help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>player</code>, <code>town</code>, <code>nation</code> or
+<code>business-&lt;name&gt;</code> where an account is requested. The
+account and operation determine who can spend from it.</p>
+<h4 id="economyadmin">economyadmin</h4>
+<p>Issue funds or stock, review loans and register infrastructure.</p>
+<p><strong>Aliases</strong> <code>/nea</code><br />
+<strong>Entry permission</strong> <code>nodes.economy.admin</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/economyadmin issue &lt;player|reserve&gt; &lt;amount&gt;</code></td>
+<td>Create currency.</td>
+</tr>
+<tr class="even">
+<td><code>/economyadmin vote &lt;player&gt; [service]</code></td>
+<td>Pay the vote reward (for vote plugins that run commands).</td>
+</tr>
+<tr class="odd">
+<td><code>/economyadmin stock &lt;nation&gt; &lt;material&gt; &lt;quantity&gt;</code></td>
+<td>Issue trade resources.</td>
+</tr>
+<tr class="even">
+<td><code>/economyadmin loan approve|reject &lt;id&gt;</code></td>
+<td>Decide a loan request.</td>
+</tr>
+<tr class="odd">
+<td><code>/economyadmin infra &lt;nation&gt; &lt;railway|port|road|power&gt; &lt;units&gt; &lt;name&gt;</code></td>
+<td>Register infrastructure.</td>
+</tr>
+<tr class="even">
+<td><code>/economyadmin exchange reset</code></td>
+<td>Put every exchange item back at its target stock.</td>
+</tr>
+<tr class="odd">
+<td><code>/economyadmin retire &lt;name&gt;</code></td>
+<td>Retire infrastructure once its arrears are paid.</td>
+</tr>
+<tr class="even">
+<td><code>/economyadmin</code></td>
+<td>Open the administration menu in game.</td>
+</tr>
+<tr class="odd">
+<td><code>/economyadmin help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="minebuff">minebuff</h4>
+<p>Apply or clear a global or town-specific mining bonus.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.admin</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/minebuff [rates|amount] &lt;multiplier&gt; &lt;time&gt;</code></td>
+<td>Apply a global bonus to mining rates or amounts.</td>
+</tr>
+<tr class="even">
+<td><code>/minebuff clear</code></td>
+<td>Clear the global buff.</td>
+</tr>
+<tr class="odd">
+<td><code>/minebuff town &lt;town&gt; [rates|amount] &lt;multiplier&gt; &lt;time&gt;</code></td>
+<td>Apply a bonus in the named town.</td>
+</tr>
+<tr class="even">
+<td><code>/minebuff town &lt;town&gt; clear</code></td>
+<td>Clear that town’s bonus.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="minebufftown">minebufftown</h4>
+<p>Apply or clear a bonus for one named town.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.admin</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/minebufftown &lt;town&gt; [rates|amount] &lt;multiplier&gt; &lt;time&gt;</code></td>
+<td>Apply a buff to a town.</td>
+</tr>
+<tr class="even">
+<td><code>/minebufftown &lt;town&gt; clear</code></td>
+<td>Clear the town’s buff.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="netowncontrol">netowncontrol</h4>
+<p>Inspect or toggle availability of selected town commands.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodesextensions.admin</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/netowncontrol status</code></td>
+<td>Inspect command availability.</td>
+</tr>
+<tr class="even">
+<td><code>/netowncontrol &lt;leave|spawn|capital|disband&gt; [enable|disable]</code></td>
+<td>Toggle the town action or set its state.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="chat-and-community">Chat and community</h3>
+<h4 id="globalchat">globalchat</h4>
+<p>Select global chat or mute its feed.</p>
+<p><strong>Aliases</strong> <code>/gc</code><br />
+<strong>Entry permission</strong>
+<code>nodes.command.chat.global</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/globalchat [join|leave|mute|unmute]</code></td>
+<td>Select global chat or change whether you receive it.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="townchat">townchat</h4>
+<p>Select or leave town chat.</p>
+<p><strong>Aliases</strong> <code>/tc</code><br />
+<strong>Entry permission</strong>
+<code>nodes.command.chat.town</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/townchat [leave]</code></td>
+<td>Select or leave town chat.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="nationchat">nationchat</h4>
+<p>Select or leave nation chat.</p>
+<p><strong>Aliases</strong> <code>/nc</code><br />
+<strong>Entry permission</strong>
+<code>nodes.command.chat.nation</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nationchat [leave]</code></td>
+<td>Select or leave nation chat.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="allychat">allychat</h4>
+<p>Select or leave allied chat.</p>
+<p><strong>Aliases</strong> <code>/ac</code><br />
+<strong>Entry permission</strong>
+<code>nodes.command.chat.ally</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/allychat [leave]</code></td>
+<td>Select or leave allied chat.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="localchat">localchat</h4>
+<p>Select or leave proximity chat.</p>
+<p><strong>Aliases</strong> <code>/lc</code><br />
+<strong>Entry permission</strong>
+<code>nodes.command.chat.local</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/localchat [leave]</code></td>
+<td>Select or leave local chat.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="rpchat">rpchat</h4>
+<p>Toggle nearby roleplay chat.</p>
+<p><strong>Aliases</strong> <code>/rp</code><br />
+<strong>Entry permission</strong> <code>nodes.command.chat.rp</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/rpchat</code></td>
+<td>Toggle nearby roleplay chat.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="language">language</h4>
+<p>Set your resident language.</p>
+<p><strong>Aliases</strong> <code>/lang</code><br />
+<strong>Entry permission</strong>
+<code>nodes.command.language</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/language &lt;en|de|el|tr&gt;</code></td>
+<td>Select a language. This build displays el as the Spanish
+option.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="report">report</h4>
+<p>Send a report to staff.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.report</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/report &lt;message&gt;</code></td>
+<td>Submit a report to staff.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="calendar">calendar</h4>
+<p>Open the event calendar or read the upcoming schedule.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong>
+<code>nodes.command.calendar</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/calendar</code></td>
+<td>Open the server calendar.</td>
+</tr>
+<tr class="even">
+<td><code>/calendar today</code></td>
+<td>Today's events and announcements.</td>
+</tr>
+<tr class="odd">
+<td><code>/calendar upcoming</code></td>
+<td>Events in the next 7 days.</td>
+</tr>
+<tr class="even">
+<td><code>/calendar week</code></td>
+<td>Read the upcoming week. Also accepts upcoming.</td>
+</tr>
+<tr class="odd">
+<td><code>/calendar help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="skills">skills</h4>
+<p>View skill levels and skill leaderboards.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.skills</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/skills</code></td>
+<td>Open your skills menu (mining, farming, woodcutting, hunting).</td>
+</tr>
+<tr class="even">
+<td><code>/skills top &lt;skill&gt;</code></td>
+<td>The ten highest players in a skill.</td>
+</tr>
+<tr class="odd">
+<td><code>/skills help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="duel">duel</h4>
+<p>Challenge a player, pick a kit and wager, or spectate a duel.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodes.command.duel</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/duel &lt;player&gt; [kit|own] [wager]</code></td>
+<td>Challenge a player (own = your own gear).</td>
+</tr>
+<tr class="even">
+<td><code>/duel accept [player]</code></td>
+<td>Accept a challenge.</td>
+</tr>
+<tr class="odd">
+<td><code>/duel deny</code></td>
+<td>Decline a challenge.</td>
+</tr>
+<tr class="even">
+<td><code>/duel cancel</code></td>
+<td>Withdraw your challenge.</td>
+</tr>
+<tr class="odd">
+<td><code>/duel spectate &lt;player&gt;</code></td>
+<td>Watch a duel.</td>
+</tr>
+<tr class="even">
+<td><code>/duel leave</code></td>
+<td>Stop watching, or forfeit your own duel.</td>
+</tr>
+<tr class="odd">
+<td><code>/duel top</code></td>
+<td>Highest rated duelists.</td>
+</tr>
+<tr class="even">
+<td><code>/duel stats [player]</code></td>
+<td>Rating and win/loss record.</td>
+</tr>
+<tr class="odd">
+<td><code>/duel kits</code></td>
+<td>List kits.</td>
+</tr>
+<tr class="even">
+<td><code>/duel watch &lt;player&gt;</code></td>
+<td>Spectate a player’s duel. Also accepts spectate.</td>
+</tr>
+<tr class="odd">
+<td><code>/duel help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rewards-and-statistics">Rewards and statistics</h3>
+<h4 id="bounty">bounty</h4>
+<p>Fund a bounty, inspect rewards and collect queued payouts.</p>
+<p><strong>Aliases</strong> <code>/bounties</code><br />
+<strong>Entry permission</strong> <code>nodes.command.bounty</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/bounty list [page]</code></td>
+<td>Players with ore bounties.</td>
+</tr>
+<tr class="even">
+<td><code>/bounty info &lt;player&gt; [page]</code></td>
+<td>Rewards, funders and reasons.</td>
+</tr>
+<tr class="odd">
+<td><code>/bounty add &lt;player&gt; &lt;ore&gt; &lt;amount&gt; [reason]</code></td>
+<td>Fund a bounty from your inventory.</td>
+</tr>
+<tr class="even">
+<td><code>/bounty additem &lt;player&gt; [reason]</code></td>
+<td>Fund with the stack in your hand.</td>
+</tr>
+<tr class="odd">
+<td><code>/bounty addmoney &lt;player&gt; &lt;amount&gt; [reason]</code></td>
+<td>Fund with money from your wallet.</td>
+</tr>
+<tr class="even">
+<td><code>/bounty addreward &lt;player&gt; &lt;package&gt; [reason]</code></td>
+<td>Fund a preset package.</td>
+</tr>
+<tr class="odd">
+<td><code>/bounty materials</code></td>
+<td>Allowed reward ores.</td>
+</tr>
+<tr class="even">
+<td><code>/bounty rewards</code></td>
+<td>Preset packages.</td>
+</tr>
+<tr class="odd">
+<td><code>/bounty collect</code></td>
+<td>Receive rewards waiting for inventory space.</td>
+</tr>
+<tr class="even">
+<td><code>/bounty wallet</code></td>
+<td>Rewards waiting for you.</td>
+</tr>
+<tr class="odd">
+<td><code>/bounty status</code></td>
+<td>Staff see bounty-system status.</td>
+</tr>
+<tr class="even">
+<td><code>/bounty refund &lt;contribution-id&gt;</code></td>
+<td>Staff reverse a contribution.</td>
+</tr>
+<tr class="odd">
+<td><code>/bounty return &lt;delivery-id&gt;</code></td>
+<td>Staff return a queued delivery.</td>
+</tr>
+<tr class="even">
+<td><code>/bounty audit [page]</code></td>
+<td>Staff list contributions and queued deliveries.</td>
+</tr>
+<tr class="odd">
+<td><code>/bounty help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<p>Funding and hunting use separate permissions. Money-backed bounties
+also depend on the economy settings.</p>
+<h4 id="killshop">killshop</h4>
+<p>Spend kill points and manage the item shop.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong>
+<code>nodes.command.killshop</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/killshop</code></td>
+<td>Open the shop.</td>
+</tr>
+<tr class="even">
+<td><code>/killshop points</code></td>
+<td>Show your points.</td>
+</tr>
+<tr class="odd">
+<td><code>/killshop enable</code></td>
+<td>Enable killshop (awards points).</td>
+</tr>
+<tr class="even">
+<td><code>/killshop disable</code></td>
+<td>Disable killshop.</td>
+</tr>
+<tr class="odd">
+<td><code>/killshop add &lt;cost&gt; &lt;id&gt;</code></td>
+<td>Add held item to shop.</td>
+</tr>
+<tr class="even">
+<td><code>/killshop remove &lt;id&gt;</code></td>
+<td>Remove shop entry.</td>
+</tr>
+<tr class="odd">
+<td><code>/killshop cost &lt;id&gt; &lt;cost&gt;</code></td>
+<td>Change cost.</td>
+</tr>
+<tr class="even">
+<td><code>/killshop list</code></td>
+<td>List entries.</td>
+</tr>
+<tr class="odd">
+<td><code>/killshop help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<p>Balance also accepts <code>point</code>, <code>bal</code> and
+<code>balance</code>. Removal also accepts <code>delete</code>, and
+price changes accept <code>setcost</code>.</p>
+<h4 id="supplydrop">supplydrop</h4>
+<p>Track drops and manage spawn points and weighted loot.</p>
+<p><strong>Aliases</strong> <code>/sd</code><br />
+<strong>Entry permission</strong>
+<code>nodes.command.supplydrop</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/supplydrop status</code></td>
+<td>Active drop or time until the next one.</td>
+</tr>
+<tr class="even">
+<td><code>/supplydrop addpoint &lt;id&gt;</code></td>
+<td>Add a drop point at your feet.</td>
+</tr>
+<tr class="odd">
+<td><code>/supplydrop removepoint &lt;id&gt;</code></td>
+<td>Remove a drop point.</td>
+</tr>
+<tr class="even">
+<td><code>/supplydrop points</code></td>
+<td>List drop points.</td>
+</tr>
+<tr class="odd">
+<td><code>/supplydrop loot add &lt;id&gt; &lt;weight&gt;</code></td>
+<td>Add held item to the loot table.</td>
+</tr>
+<tr class="even">
+<td><code>/supplydrop loot remove &lt;id&gt;</code></td>
+<td>Remove a loot entry.</td>
+</tr>
+<tr class="odd">
+<td><code>/supplydrop loot list</code></td>
+<td>List loot entries.</td>
+</tr>
+<tr class="even">
+<td><code>/supplydrop spawn [point]</code></td>
+<td>Start a drop now.</td>
+</tr>
+<tr class="odd">
+<td><code>/supplydrop cancel</code></td>
+<td>Call off the active drop.</td>
+</tr>
+<tr class="even">
+<td><code>/supplydrop help</code></td>
+<td>Show the available actions.</td>
+</tr>
+</tbody>
+</table>
+<p>The removal command also accepts <code>delpoint</code>. Staff need
+<code>nodes.supplydrop.admin</code> to edit points and loot.</p>
+<h4 id="nekdr">nekdr</h4>
+<p>Look up personal kill/death statistics or the top list.</p>
+<p><strong>Aliases</strong> <code>/kdr</code><br />
+<strong>Entry permission</strong> <code>nodes.command.nekdr</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nekdr [player|top]</code></td>
+<td>View a record or the K/D leaderboard.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="stats">stats</h4>
+<p>Show a player’s kill/death record.</p>
+<p><strong>Aliases</strong> <code>/kdr</code><br />
+<strong>Entry permission</strong> Checks run in the handler.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/stats [player]</code></td>
+<td>View your own or a named player’s K/D record.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="leaderboard">leaderboard</h4>
+<p>Rank players, towns, nations and war performance.</p>
+<p><strong>Aliases</strong> <code>/lb</code><br />
+<strong>Entry permission</strong> Checks run in the handler.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/leaderboard &lt;kills|deaths|kdr|towns|nations|war&gt;</code></td>
+<td>Rank individual players, towns, nations or war performance.</td>
+</tr>
+</tbody>
+</table>
+<p>Singular <code>town</code> and <code>nation</code> also work. War
+rankings require an active tracked war or skirmish.</p>
+<h3 id="server-administration">Server administration</h3>
+<h4 id="nodesadmin">nodesadmin</h4>
+<p>Administer towns, territory, diplomacy, events, storage and server
+operations.</p>
+<p><strong>Aliases</strong> <code>/nda</code><br />
+<strong>Entry permission</strong> <code>nodes.helper</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodesadmin [help]</code></td>
+<td>Show staff commands available to the sender. The complete staff
+syntax is in the administration guide.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="#core-staff">all /nodesadmin subcommands</a> for syntax,
+modes and permissions.</p>
+<h4 id="neadmin">neadmin</h4>
+<p>Legacy extension-reload entry. In dev.5.11 it only prints its
+usage.</p>
+<p><strong>Aliases</strong> —<br />
+<strong>Entry permission</strong> <code>nodesextensions.admin</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/neadmin reload</code></td>
+<td>The descriptor advertises this legacy command. A console invocation
+on both tested Paper versions returned the usage line. Use nodesadmin
+reload for the active core reload controls.</td>
+</tr>
+</tbody>
+</table>
+<p>The core currently binds its administration handlers to
+<code>/nodesadmin</code> and <code>/nda</code>.</p>
+<h2 id="core-staff">Core staff</h2>
+<p>Use <code>/nodesadmin</code> or <code>/nda</code>. The entry
+permission is <code>nodes.helper</code>. Some actions require additional
+staff permissions. One-life battle staff use <code>/keywar</code>.</p>
+<h3 id="server-operations">Server operations</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodesadmin help</code></td>
+<td>Show the actions available to this sender.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin integrations</code></td>
+<td>Inspect detected integrations.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin reload [config|managers|resources|territory|tab]</code></td>
+<td>Reload the selected part of the core.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin reload territory &lt;*|id...&gt;</code></td>
+<td>Reload every territory or a chosen set.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin save [sync]</code></td>
+<td>Save the current world. Use sync to wait for the native save.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin load</code></td>
+<td>Load the saved world.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin runincome</code></td>
+<td>Run one town income distribution.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin clearincome</code></td>
+<td>Clear stored income for every town.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin disable &lt;market|miningtower|miningoutminer&gt; [on|off]</code></td>
+<td>Inspect or toggle the subsystem’s disabled flag.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin storage status</code></td>
+<td>Inspect active JSON files and feature directories.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin storage migrate</code></td>
+<td>Run the feature JSON storage migration.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin consolecheck</code></td>
+<td>Check the console command bridge.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin playersonline</code></td>
+<td>Report online player information.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin holograms &lt;stats|refresh|respawn|cleanup&gt;</code></td>
+<td>Inspect or repair player nametag holograms.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin debug &lt;resource|chunk|territory|resident|town|nation&gt; &lt;name/id&gt; &lt;field&gt;</code></td>
+<td>Inspect a native object field. The value is written to the server
+log.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin core info</code></td>
+<td>Show the core account audit.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin core audit</code></td>
+<td>Inspect the core financial audit.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin core resolve &lt;id&gt; &lt;applied|not-applied&gt;</code></td>
+<td>Resolve an interrupted payment once its disposition is known.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin core region &lt;nation&gt; &lt;minX&gt; &lt;minZ&gt; &lt;maxX&gt; &lt;maxZ&gt;</code></td>
+<td>Set a nation’s permitted rectangular region using block
+coordinates.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin core inactive</code></td>
+<td>List residents flagged inactive by the core.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin core relay &lt;message...&gt;</code></td>
+<td>Send through the configured third-party relay.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="residents-and-staff-tools">Residents and staff tools</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodesadmin resident towncooldown &lt;player&gt; &lt;milliseconds&gt;</code></td>
+<td>Set the resident’s town creation cooldown.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin pvp &lt;town&gt; &lt;on|off&gt;</code></td>
+<td>Set the town’s PvP switch.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin inactive [days]</code></td>
+<td>List residents whose last login predates the threshold.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin socialspy [local|town|nation|ally]</code></td>
+<td>Toggle monitoring for staff in game.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin socialspy &lt;online-player&gt; [local|town|nation|ally|global]</code></td>
+<td>Console form controlling monitoring for a player.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin stats reset &lt;player&gt;</code></td>
+<td>Reset an individual’s kill and death record.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin stats reset all confirm</code></td>
+<td>Reset everyone’s kill and death records.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin announce &lt;message...&gt;</code></td>
+<td>Broadcast a staff announcement.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin plot list</code></td>
+<td>List plots with their town and centre.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin plot delete &lt;name&gt;</code></td>
+<td>Remove a named plot.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin leaderlaunch &lt;on|off|status&gt;</code></td>
+<td>Change or inspect Leader Launch access.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin leaderlaunch &lt;add|remove&gt; &lt;players...&gt;</code></td>
+<td>Change the Leader Launch access list.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin ban &lt;town|nation&gt; &lt;name&gt;</code></td>
+<td>Ban residents of the named group.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin unban &lt;player|town&gt; &lt;name&gt;</code></td>
+<td>Unban one resident or a town’s residents.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin checkban [town] &lt;name&gt;</code></td>
+<td>List banned residents in a town.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin miningboost global &lt;duration&gt; [tier]</code></td>
+<td>Apply a server-wide mining boost.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin miningboost player &lt;name&gt; &lt;duration&gt; [tier]</code></td>
+<td>Apply a mining boost to one player.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin miningboost clear global</code></td>
+<td>Clear the global boost.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin miningboost clear player &lt;name&gt;</code></td>
+<td>Clear a player’s boost.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="town-management">Town management</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodesadmin town create &lt;name&gt; &lt;territory-ids...&gt;</code></td>
+<td>Create a town from the listed territories.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town delete &lt;name&gt;</code></td>
+<td>Delete a town.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town addplayer &lt;town&gt; &lt;players...&gt;</code></td>
+<td>Add residents to a town.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town addallplayer &lt;town&gt;</code></td>
+<td>Add residents who currently have no town.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town removeplayer &lt;town&gt; &lt;players...&gt;</code></td>
+<td>Remove residents.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town addterritory &lt;town&gt; &lt;ids...&gt;</code></td>
+<td>Assign territories to a town.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town removeterritory &lt;town&gt; &lt;ids...&gt;</code></td>
+<td>Unclaim territories.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town captureterritory &lt;town&gt; &lt;ids...&gt;</code></td>
+<td>Record captured territories.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town releaseterritory &lt;ids...&gt;</code></td>
+<td>Release territories from occupation.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town claimsbonus &lt;town&gt; &lt;number&gt;</code></td>
+<td>Set the bonus claim allowance.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town claimsannex &lt;town&gt; &lt;number&gt;</code></td>
+<td>Set the annex claim adjustment.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town claimspenalty &lt;town&gt; &lt;number&gt;</code></td>
+<td>Set the claim penalty.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town setspawn &lt;town&gt;</code></td>
+<td>Move the spawn to your current location.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town spawn &lt;town&gt;</code></td>
+<td>Teleport to the town’s spawn.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town addofficer &lt;town&gt; &lt;player&gt;</code></td>
+<td>Appoint an officer.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town removeofficer &lt;town&gt; &lt;player&gt;</code></td>
+<td>Remove an officer.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town addgeneral &lt;town&gt; &lt;player&gt;</code></td>
+<td>Appoint a general.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town removegeneral &lt;town&gt; &lt;player&gt;</code></td>
+<td>Remove a general.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town leader &lt;town&gt; &lt;player&gt;</code></td>
+<td>Assign the leader.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town removeleader &lt;town&gt;</code></td>
+<td>Clear the leader.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town open &lt;town&gt;</code></td>
+<td>Toggle open membership.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town income &lt;town&gt;</code></td>
+<td>Open the income inventory.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town incomeadd &lt;town&gt;</code></td>
+<td>Add the held stack to income.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town incomeremove &lt;town&gt; [material]</code></td>
+<td>Remove the specified material or clear the inventory when
+omitted.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town sethome &lt;town&gt; &lt;territory-id&gt;</code></td>
+<td>Set a new home territory.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town sethomecooldown &lt;town&gt; &lt;milliseconds&gt;</code></td>
+<td>Set the home-move cooldown.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town addoutpost &lt;town&gt; &lt;name&gt; &lt;territory-id&gt;</code></td>
+<td>Add an outpost.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town removeoutpost &lt;town&gt; &lt;name&gt;</code></td>
+<td>Delete an outpost.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town addoutpostcredits &lt;town&gt; &lt;amount&gt;</code></td>
+<td>Adjust outpost credits.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town color &lt;town&gt; &lt;r&gt; &lt;g&gt; &lt;b&gt;</code></td>
+<td>Set the map colour.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town rename &lt;town&gt; &lt;new-name&gt;</code></td>
+<td>Rename a town.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin town defaulttownspawns &lt;town&gt;</code></td>
+<td>Restore the town’s default spawn locations.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin town fixspawns</code></td>
+<td>Repair town spawns.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nations-and-diplomacy">Nations and diplomacy</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodesadmin nation create &lt;name&gt; &lt;towns...&gt;</code></td>
+<td>Create a nation from member towns.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin nation delete &lt;name&gt;</code></td>
+<td>Disband the nation.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin nation addtown &lt;nation&gt; &lt;towns...&gt;</code></td>
+<td>Add towns to a nation.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin nation removetown &lt;nation&gt; &lt;towns...&gt;</code></td>
+<td>Remove towns.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin nation capital &lt;nation&gt; &lt;town&gt;</code></td>
+<td>Change the national capital.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin nation color &lt;nation&gt; &lt;r&gt; &lt;g&gt; &lt;b&gt;</code></td>
+<td>Set the national map colour.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin nation rename &lt;nation&gt; &lt;new-name&gt;</code></td>
+<td>Rename a nation.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin enemy &lt;name1&gt; &lt;name2&gt;</code></td>
+<td>Set the two parties as enemies.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin peace &lt;name1&gt; &lt;name2&gt;</code></td>
+<td>Make peace between the two parties.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin peaceall</code></td>
+<td>Set peace between all towns.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin ally &lt;name1&gt; &lt;name2&gt;</code></td>
+<td>Set an alliance.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin allyremove &lt;name1&gt; &lt;name2&gt;</code></td>
+<td>End an alliance.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin truce &lt;name1&gt; &lt;name2&gt;</code></td>
+<td>Establish a truce.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin truceremove &lt;name1&gt; &lt;name2&gt;</code></td>
+<td>Remove a truce.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin treaty &lt;name1&gt; &lt;name2&gt; &lt;add|remove&gt; occupy &lt;side&gt; &lt;territory-id&gt;</code></td>
+<td>Edit an occupation term. Sides are 0 and 1.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin treaty &lt;name1&gt; &lt;name2&gt; &lt;add|remove&gt; item &lt;side&gt; &lt;material&gt; &lt;count&gt;</code></td>
+<td>Edit an item term.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="territories-war-and-rallies">Territories, war and rallies</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodesadmin territory tp &lt;id&gt;</code></td>
+<td>Teleport to the territory.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin territory addresource &lt;id&gt; &lt;resources...&gt;</code></td>
+<td>Assign resource nodes.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin territory removeresource &lt;id&gt; &lt;resources...&gt;</code></td>
+<td>Remove assigned resources.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin territory addtype &lt;id&gt; &lt;types...&gt;</code></td>
+<td>Attach territory types.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin territory removetype &lt;id&gt; &lt;types...&gt;</code></td>
+<td>Remove territory types.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin resource &lt;add|remove&gt; &lt;id&gt; &lt;resources...&gt;</code></td>
+<td>Shortcut for resource assignment. Also accepts ressource.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin war</code></td>
+<td>Show the native war state.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin war enable [duration]</code></td>
+<td>Start full flag war.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin war skirmish [duration]</code></td>
+<td>Start a border skirmish.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin war disable</code></td>
+<td>Stop native war.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin war &lt;whitelist|blacklist|annex&gt; list</code></td>
+<td>Inspect the chosen access list.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin war &lt;whitelist|blacklist|annex&gt; &lt;add|remove&gt; &lt;town&gt;</code></td>
+<td>Edit a list. Removal also accepts del and delete.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin wardeclaration [on|off]</code></td>
+<td>Inspect or toggle declarations. The legacy spelling wardeclartion
+also works.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin warzone [name]</code></td>
+<td>Manage warzones or inspect a named zone.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin attacktimedebug [chunkX chunkZ]</code></td>
+<td>Show the factors used to compute a chunk attack time.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin rallycap &lt;nation&gt; &lt;n|-1&gt;</code></td>
+<td>Set the nation’s rally cap. Use -1 to clear its override.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin rallycap &lt;enable|disable&gt;</code></td>
+<td>Toggle the global cap.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin rallycap size [number]</code></td>
+<td>Inspect or set the global cap size.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin territory addcore &lt;id|town&gt;</code></td>
+<td>Mark a core territory.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin territory removecore &lt;id|town&gt;</code></td>
+<td>Clear a core territory.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ports-outposts-and-mining-outposts">Ports, outposts and mining
+outposts</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodesadmin port list</code></td>
+<td>List known ports.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin port requests [id approve|deny]</code></td>
+<td>Review applications or decide one. Approvals use the in-game tier
+menu.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin port tpn &lt;id&gt;</code></td>
+<td>Teleport to an applicant’s port location.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin port accept &lt;id&gt;</code></td>
+<td>Accept an application.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin port deny &lt;id&gt;</code></td>
+<td>Reject an application.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin port tier &lt;id&gt; &lt;tier1|tier2|tier3&gt;</code></td>
+<td>Set a pending port’s tier.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin port tier set &lt;port&gt; &lt;tier1|tier2|tier3&gt;</code></td>
+<td>Change an existing port’s tier.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin port create &lt;name&gt; &lt;x&gt; &lt;z&gt; [groups] [public]</code></td>
+<td>Create a port.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin port delete &lt;name&gt;</code></td>
+<td>Delete a port.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin port addgroup &lt;port&gt; &lt;group&gt;</code></td>
+<td>Add a port to a group.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin port removegroup &lt;port&gt; &lt;group&gt;</code></td>
+<td>Remove it from a group.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin port group &lt;add|remove&gt; &lt;name&gt;</code></td>
+<td>Create or delete a port group.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin portgroup create &lt;name&gt;</code></td>
+<td>Create a port group.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin portgroup delete &lt;name&gt;</code></td>
+<td>Delete a port group.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin outpost list</code></td>
+<td>List pending outposts.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin outpost tpn &lt;id&gt;</code></td>
+<td>Teleport to the application location.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin outpost accept &lt;id&gt;</code></td>
+<td>Accept the application.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin outpost deny &lt;id&gt;</code></td>
+<td>Reject the application.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin outpost tier &lt;id&gt; &lt;tier1|tier2|tier3&gt;</code></td>
+<td>Assign the requested outpost’s tier.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin miningoutpost place [name...]</code></td>
+<td>Place a mining outpost at your position.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin miningoutpost remove</code></td>
+<td>Remove the nearby outpost.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin miningoutpost removeindex &lt;index&gt;</code></td>
+<td>Remove an indexed outpost.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin miningoutpost list</code></td>
+<td>List outposts and their indexes.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin miningoutpost resources</code></td>
+<td>List output materials.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin miningoutpost setresource &lt;material&gt; &lt;amount&gt;</code></td>
+<td>Configure output.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin miningoutpost tp &lt;index&gt;</code></td>
+<td>Teleport to an outpost.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin miningoutpost regenholos</code></td>
+<td>Regenerate outpost holograms.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>miningoutminer</code> spelling runs the same staff commands
+as <code>miningoutpost</code>.</p>
+<h3 id="calendar-events-and-announcements">Calendar events and
+announcements</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodesadmin calendar add &lt;date|daily|weekly:FRIDAY|monthly:15&gt; [HH:mm] &lt;type&gt; &lt;title...&gt;</code></td>
+<td>Schedule an event.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin calendar edit &lt;id&gt; title|desc|date|time|type|action &lt;value...&gt;</code></td>
+<td>Change an event.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin calendar remove &lt;id&gt;</code></td>
+<td>Delete an event.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin calendar show &lt;id&gt;</code></td>
+<td>Show one event.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin calendar list [all]</code></td>
+<td>List upcoming (or all) events.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin calendar announce [hours=N] &lt;text...&gt;</code></td>
+<td>Post an announcement. Use hours=0 to keep it visible until staff
+remove it.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin calendar announcements</code></td>
+<td>List announcements.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin calendar unannounce &lt;number&gt;</code></td>
+<td>Remove an announcement.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="points-of-interest">Points of interest</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodesadmin poi add &lt;type&gt; [radius=N] &lt;name...&gt;</code></td>
+<td>Place a village, ruin, cave, shrine, shipwreck, dungeon or camp at
+your position. Discovery opens after a short delay.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin poi list</code></td>
+<td>List places.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin poi show &lt;id&gt;</code></td>
+<td>Show one place.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin poi remove &lt;id&gt;</code></td>
+<td>Delete a place.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin poi tp &lt;id&gt;</code></td>
+<td>Teleport to a place.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin poi move &lt;id&gt;</code></td>
+<td>Move a place to your position.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin poi name|desc|type|radius &lt;id&gt; &lt;value...&gt;</code></td>
+<td>Edit a place.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin poi activate &lt;id&gt;</code></td>
+<td>Let players find a new place right away.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin poi reward &lt;id&gt; money &lt;amount&gt; | item &lt;MATERIAL&gt; [amount] | hand | title &lt;text|none&gt; | clearitems</code></td>
+<td>Set the discovery reward (hand = the exact item you hold, custom
+items included).</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin poi reset &lt;player&gt; [id]</code></td>
+<td>Clear a player's discoveries.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="resident-skills">Resident skills</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodesadmin skills show &lt;player&gt;</code></td>
+<td>Show a player's skill levels.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin skills set &lt;player&gt; &lt;skill&gt; &lt;level&gt;</code></td>
+<td>Set a skill level.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin skills addxp &lt;player&gt; &lt;skill&gt; &lt;xp&gt;</code></td>
+<td>Give skill xp.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin skills reset &lt;player&gt;</code></td>
+<td>Reset all skills of a player.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="duel-arenas-and-kits">Duel arenas and kits</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodesadmin duel arena add &lt;name&gt;</code></td>
+<td>Create an arena.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin duel arena spawn1|spawn2|spectate &lt;name&gt;</code></td>
+<td>Set that spot to where you stand.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin duel arena list | tp &lt;name&gt; | remove &lt;name&gt;</code></td>
+<td>Manage arenas.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin duel kit save &lt;name&gt;</code></td>
+<td>Save your inventory, armor and offhand as a kit.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin duel kit list | remove &lt;name&gt;</code></td>
+<td>Manage kits.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesadmin duel end &lt;player&gt;</code></td>
+<td>End a duel as a draw (wagers refunded).</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesadmin duel resetstats &lt;player&gt;</code></td>
+<td>Clear a player's duel record.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="other-staff-commands">Other staff commands</h3>
+<p>Several independently registered commands have their own
+administration permissions. Their staff actions and arguments are in the
+core guide.</p>
+<p><a href="#keywar">/keywar</a> · <a
+href="#economyadmin">/economyadmin</a> · <a
+href="#minebuff">/minebuff</a> · <a
+href="#minebufftown">/minebufftown</a> · <a
+href="#miningtower">/miningtower</a> · <a
+href="#miningtowerdebug">/miningtowerdebug</a> · <a
+href="#resourcetower">/resourcetower</a> · <a
+href="#refinery">/refinery</a> · <a
+href="#netowncontrol">/netowncontrol</a> · <a
+href="#bounty">/bounty</a> · <a
+href="#killshop">/killshop</a> · <a
+href="#supplydrop">/supplydrop</a> · <a
+href="#warzone">/warzone</a> · <a
+href="#neadmin">/neadmin</a></p>
+<p>The older <code>/nodesadmin dynmap status</code> spelling returned
+“Invalid command” on both tested servers. The core does not register
+<code>/nodesweep</code> in its descriptor.</p>
+<h2 id="nodes-extra">Nodes-Extra</h2>
+<p>Use <code>/nextra</code>. When the shared command bridge is active,
+<code>/nodes extra</code> and supported shortcuts such as
+<code>/nodes depot</code> and <code>/nodes government</code> also
+work.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nextra help</code></td>
+<td>See the add-on command groups.</td>
+</tr>
+<tr class="even">
+<td><code>/nextra status</code></td>
+<td>See which modules are enabled and inspect add-on status.</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra save</code></td>
+<td>Save the current add-on state. Admin only.</td>
+</tr>
+<tr class="even">
+<td><code>/nextra reload</code></td>
+<td>Reload configuration. Admin only.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="logistics-commands">Logistics commands</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nextra depot add &lt;name&gt;</code></td>
+<td>Register a depot in the player's nation-owned territory; requires
+town officer/leader/general, appointed marshal or admin</td>
+</tr>
+<tr class="even">
+<td><code>/nextra depot list</code></td>
+<td>Show all depots belonging to your nation</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra depot info &lt;name&gt;</code></td>
+<td>Display depot inventory and blockade state</td>
+</tr>
+<tr class="even">
+<td><code>/nextra depot deposit &lt;name&gt; &lt;food|equipment|fuel&gt; &lt;amount&gt;</code></td>
+<td>Deposit <strong>actual inventory items</strong> within 16 blocks of
+the depot</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra depot withdraw &lt;name&gt; &lt;food|equipment|fuel&gt; &lt;amount&gt;</code></td>
+<td>Officers recover materials at an owned depot</td>
+</tr>
+<tr class="even">
+<td><code>/nextra depot remove &lt;name&gt;</code></td>
+<td>Dismantle an <strong>empty</strong> depot while physically
+nearby</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra supply status</code></td>
+<td>Find an operational and stocked route to your current territory</td>
+</tr>
+<tr class="even">
+<td><code>/nextra supply route</code></td>
+<td>Display the connected Nodes territory path</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra supply ration</code></td>
+<td>Consume food and fuel at a depot to restore some hunger, subject to
+cooldown and law</td>
+</tr>
+<tr class="even">
+<td><code>/nextra supply kit</code></td>
+<td>Consume equipment and fuel at a depot to issue arrows, subject to
+cooldown</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra sabotage &lt;depot-name&gt;</code></td>
+<td>Enemy citizens near the target blockade it temporarily (with
+cooldown)</td>
+</tr>
+<tr class="even">
+<td><code>/nextra infra near</code></td>
+<td>Show your current territory ID and neighbouring territory IDs</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra infra build road &lt;id&gt;</code></td>
+<td>Build a logistical road link between adjacent owned territories</td>
+</tr>
+<tr class="even">
+<td><code>/nextra infra build rail &lt;id&gt;</code></td>
+<td>Build a logistical rail link between adjacent owned territories</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra infra build sea &lt;id&gt;</code></td>
+<td>Link two owned territories if each contains a Nodes port sharing a
+port group</td>
+</tr>
+<tr class="even">
+<td><code>/nextra infra list</code></td>
+<td>List infrastructure links and their active status</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra infra remove &lt;id&gt;</code></td>
+<td>Remove a link from the territory you're standing in</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The infrastructure is an abstract territorial network, not
+placed road, track or harbour blocks.</strong> Roads/rails are logical
+edges. Default path costs per territory connection: ordinary 4, road 3,
+railway 1, sea lane 2. The available route budget is
+<code>maxHops × 4</code>. Ports can connect non-adjacent territories if
+already joined through Nodes' own port groups. Roads and railways must
+link adjacent territories and cost actual inventory materials.</p>
+<p>Supply routes traverse territories owned by the depot's nation. If
+<code>allowAlliedRoutes: true</code> and <strong>both nations</strong>
+enable <code>OPEN_BORDERS</code>, an allied nation's territory may be
+traversed. Lost territory and blockaded depots stop supplying. Rations
+and equipment are <strong>issued to the player</strong>, not
+automatically applied to KeyWar participants. The system does not bypass
+KeyWar war sickness or one-life restrictions.</p>
+<h3 id="government-commands">Government commands</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nextra gov</code> or <code>/nextra gov info</code></td>
+<td>Current nation type, head, sovereign, cabinet and laws</td>
+</tr>
+<tr class="even">
+<td><code>/nextra gov type &lt;monarchy|republic|empire|dictatorship|council&gt;</code></td>
+<td>The Nodes nation capital mayor changes the government form</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra gov appoint &lt;chancellor|treasurer|marshal|diplomat|governor&gt; &lt;citizen&gt;</code></td>
+<td>Sovereign or head appoints a citizen</td>
+</tr>
+<tr class="even">
+<td><code>/nextra gov dismiss &lt;office&gt;</code></td>
+<td>Removes an appointment</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra gov successor &lt;citizen&gt;</code></td>
+<td>Names a successor</td>
+</tr>
+<tr class="even">
+<td><code>/nextra gov succession</code></td>
+<td>Sovereign confirms succession of the <strong>add-on</strong> head of
+government</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra gov history</code></td>
+<td>Last recorded government changes</td>
+</tr>
+<tr class="even">
+<td><code>/nextra law</code></td>
+<td>View laws</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra law &lt;open_borders|state_rations|military_priority&gt; &lt;on|off&gt;</code></td>
+<td>Executive updates laws affecting logistics</td>
+</tr>
+<tr class="even">
+<td><code>/nextra election start &lt;minutes&gt;</code></td>
+<td>Executive calls election in a Republic or Council</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra election nominate</code></td>
+<td>Any citizen nominates themselves</td>
+</tr>
+<tr class="even">
+<td><code>/nextra election vote &lt;candidate&gt;</code></td>
+<td>One vote per citizen per election</td>
+</tr>
+<tr class="odd">
+<td><code>/nextra election status</code></td>
+<td>Show nominees, turnout and closing time</td>
+</tr>
+<tr class="even">
+<td><code>/nextra election end</code></td>
+<td>Executive ends election before deadline (auto-closes on periodic
+tick)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important distinction:</strong> the
+<code>head of government</code> is a <strong>Nodes-Extra political
+position</strong>, not the actual nation/capital-town leader. Elections
+and succession <strong>do not mutate the Nodes core nation or town
+leader</strong>, avoiding corruption of existing claims and political
+hierarchy. Likewise, appointees do not automatically receive Nodes core
+permission roles. The <code>MARSHAL</code> role can manage Nodes-Extra
+supply depots; other cabinet roles are currently organisational.</p>
+<h2 id="nodes-military">Nodes Military</h2>
+<p>Use <code>/nmilitary</code>. A compatible shared command bridge also
+exposes <code>/nodes military</code>.</p>
+<p>Every action below accepts all four prefixes. For example,
+<code>/nmilitary overview</code>, <code>/nmil overview</code>,
+<code>/nodesmilitary overview</code> and
+<code>/nodes military overview</code> show the same list. The
+<code>/nodes military</code> prefix uses the core's existing command
+handler. If another plugin owns that command, use one of the three
+direct prefixes.</p>
+<h3 id="players-and-citizens">Players and citizens</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+<th>Who can use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nmilitary</code></td>
+<td>Open the menu by default. Console shows help.</td>
+<td>Players or console</td>
+</tr>
+<tr class="even">
+<td><code>/nmilitary help</code></td>
+<td>Show commands and the staff actions available to you.</td>
+<td>Players or console</td>
+</tr>
+<tr class="odd">
+<td><code>/nmilitary gui</code> or <code>menu</code></td>
+<td>Open the inventory menu explicitly.</td>
+<td>Players</td>
+</tr>
+<tr class="even">
+<td><code>/nmilitary overview</code> or <code>list</code></td>
+<td>List the nation's armies and their strength.</td>
+<td>Citizens</td>
+</tr>
+<tr class="odd">
+<td><code>/nmilitary army</code> or <code>army list</code></td>
+<td>Open the same army list in chat.</td>
+<td>Citizens</td>
+</tr>
+<tr class="even">
+<td><code>/nmilitary army info &lt;army&gt;</code></td>
+<td>Show its commander, muster point and divisions.</td>
+<td>Citizens</td>
+</tr>
+<tr class="odd">
+<td><code>/nmilitary division roster &lt;army&gt; &lt;division&gt;</code></td>
+<td>List enlisted members, ranks and commander.</td>
+<td>Citizens</td>
+</tr>
+<tr class="even">
+<td><code>/nmilitary enlist &lt;army&gt; &lt;division&gt;</code> or
+<code>join &lt;army&gt; &lt;division&gt;</code></td>
+<td>Enlist as a private.</td>
+<td>Citizens</td>
+</tr>
+<tr class="odd">
+<td><code>/nmilitary leave</code></td>
+<td>Leave your current division, including after a change of
+nation.</td>
+<td>Enlisted players</td>
+</tr>
+<tr class="even">
+<td><code>/nmilitary report &lt;army&gt;</code> or
+<code>supply &lt;army&gt;</code></td>
+<td>Show strength, muster location and available depot information.</td>
+<td>Citizens</td>
+</tr>
+</tbody>
+</table>
+<h3 id="formations-and-command">Formations and command</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+<th>Required authority</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nmilitary army create &lt;name&gt;</code></td>
+<td>Create an army. The founder becomes its commander.</td>
+<td>National</td>
+</tr>
+<tr class="even">
+<td><code>/nmilitary army commander &lt;army&gt; &lt;player&gt;</code></td>
+<td>Appoint a citizen as army commander.</td>
+<td>National</td>
+</tr>
+<tr class="odd">
+<td><code>/nmilitary army disband &lt;army&gt;</code></td>
+<td>Remove the army, its divisions and their enlistments.</td>
+<td>Army command</td>
+</tr>
+<tr class="even">
+<td><code>/nmilitary division create &lt;army&gt; &lt;division&gt; &lt;type&gt;</code></td>
+<td>Create a division of the chosen type.</td>
+<td>Army command</td>
+</tr>
+<tr class="odd">
+<td><code>/nmilitary division commander &lt;army&gt; &lt;division&gt; &lt;player&gt;</code></td>
+<td>Appoint an enlisted citizen as commander. The appointee receives at
+least captain rank.</td>
+<td>Army command</td>
+</tr>
+<tr class="even">
+<td><code>/nmilitary division rank &lt;army&gt; &lt;division&gt; &lt;player&gt; &lt;rank&gt;</code></td>
+<td>Change an enlisted citizen's rank, including while offline.</td>
+<td>Division command</td>
+</tr>
+<tr class="odd">
+<td><code>/nmilitary division disband &lt;army&gt; &lt;division&gt;</code></td>
+<td>Remove a division and release its members.</td>
+<td>Army command</td>
+</tr>
+<tr class="even">
+<td><code>/nmilitary muster &lt;army&gt;</code></td>
+<td>Set the army's muster at your current owned territory.</td>
+<td>Army command</td>
+</tr>
+<tr class="odd">
+<td><code>/nmilitary order &lt;army&gt; &lt;division&gt; &lt;order&gt; &lt;territory-id&gt;</code></td>
+<td>Record an order targeting a territory owned by your nation.</td>
+<td>Division command</td>
+</tr>
+</tbody>
+</table>
+<p><strong>National authority</strong> includes the capital sovereign,
+the leaders, officers and generals of the nation's towns, and holders of
+<code>nodesmilitary.admin</code> within their nation. When Nodes-Extra
+is enabled its government head, Marshal and
+<code>nodesextra.admin</code> also qualify. <strong>Army
+command</strong> includes the army commander and national authorities.
+<strong>Division command</strong> also includes that division's
+commander.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Argument</th>
+<th>Accepted values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Army and division names</td>
+<td>2–24 letters, numbers, underscores or hyphens. Name lookups ignore
+case.</td>
+</tr>
+<tr class="even">
+<td>Division type</td>
+<td><code>infantry</code>, <code>cavalry</code>, <code>artillery</code>,
+<code>engineers</code>, <code>naval</code>, <code>recon</code> (also
+<code>reconnaissance</code>)</td>
+</tr>
+<tr class="odd">
+<td>Rank</td>
+<td><code>private</code>, <code>corporal</code>, <code>sergeant</code>,
+<code>lieutenant</code>, <code>captain</code>, <code>major</code>,
+<code>colonel</code>, <code>general</code></td>
+</tr>
+<tr class="even">
+<td>Order</td>
+<td><code>hold</code>, <code>move</code>, <code>retreat</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="staff">Staff</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nmilitary history</code></td>
+<td>Show the latest 12 events from the 200 retained in the private
+save.</td>
+</tr>
+<tr class="even">
+<td><code>/nmilitary save</code></td>
+<td>Write private state and refresh the configured public feed. Waits
+for the write to finish.</td>
+</tr>
+<tr class="odd">
+<td><code>/nmilitary reload</code></td>
+<td>Reload settings and reschedule periodic saving. Changes to JSON
+filenames require a stopped-server migration.</td>
+</tr>
+</tbody>
+</table>
+<p><code>nodesmilitary.use</code> defaults to everyone. Staff commands
+require <code>nodesmilitary.admin</code>, which defaults to operators.
+Staff commands work from the server console.</p>
+<h2 id="nodesmap-atlas">NodesMap Atlas</h2>
+<p>Use <code>/nodesmap</code> or <code>/nmap</code>. Access depends on
+<code>nodesmap.link</code>, <code>nodesmap.editor</code>,
+<code>nodesmap.shards</code>, and <code>nodesmap.admin</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/nodesmap help</code></td>
+<td>List the subcommands available to you.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesmap link</code></td>
+<td>Get the live map URL.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesmap editor [duration] [true|false]</code></td>
+<td>Create an editor sign-in link. Use a duration such as
+<code>2h</code>, and set the second option to preserve the session
+across restarts. Treat the link like a password.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesmap editor revoke</code></td>
+<td>End your editor session early.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesmap status</code></td>
+<td>See web address, render queue and progress.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesmap fullrender [radius]</code></td>
+<td>Render generated terrain. With a radius, render within that many
+chunks of your location.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesmap render [radius]</code></td>
+<td>Redraw the loaded chunks around your player.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesmap cancel</code></td>
+<td>Cancel pending renders.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesmap players [on|off]</code></td>
+<td>Inspect or change player visibility on the live web map.</td>
+</tr>
+<tr class="even">
+<td><code>/nodesmap reload</code></td>
+<td>Reload the map plugin configuration.</td>
+</tr>
+<tr class="odd">
+<td><code>/nodesmap publish &lt;draft-file&gt;</code></td>
+<td>Publish a saved, validated editor draft to the live Nodes world.
+Requires admin permission.</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="earth.html">offline Earth editor</a> imports and exports
+<code>world.json</code> locally. Live editor links and publishing are
+for the server-hosted Atlas installation.</p>
+<h2 id="milzzsearoutes">MilzzSeaRoutes</h2>
+<p>Use <code>/sea</code>, <code>/searoutes</code>, or
+<code>/naval</code>. Ship controls use <code>searoutes.ship</code>. The
+graph and web editor management commands use
+<code>searoutes.admin</code>.</p>
+<h3 id="sailing-and-ship-controls">Sailing and ship controls</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/sea help</code></td>
+<td>Show the SeaRoutes command menu.</td>
+</tr>
+<tr class="even">
+<td><code>/sea gui</code> or <code>/sea menu</code></td>
+<td>Open the in-game ship menu.</td>
+</tr>
+<tr class="odd">
+<td><code>/sea ports</code></td>
+<td>List available SeaRoutes port nodes.</td>
+</tr>
+<tr class="even">
+<td><code>/sea status</code></td>
+<td>Count routes, ports and waypoints in the active graph.</td>
+</tr>
+<tr class="odd">
+<td><code>/sea ship spawn</code></td>
+<td>Create a ship using a vanilla boat, or register the boat you are
+in.</td>
+</tr>
+<tr class="even">
+<td><code>/sea ship board</code></td>
+<td>Board an owned ship within 24 blocks.</td>
+</tr>
+<tr class="odd">
+<td><code>/sea ship sail &lt;port&gt;</code></td>
+<td>Find a connected path to a destination port and start
+autopilot.</td>
+</tr>
+<tr class="even">
+<td><code>/sea ship brake</code></td>
+<td>Stop the ship.</td>
+</tr>
+<tr class="odd">
+<td><code>/sea ship resume</code></td>
+<td>Release the brake and resume movement.</td>
+</tr>
+<tr class="even">
+<td><code>/sea ship manual</code></td>
+<td>Switch to manual steering.</td>
+</tr>
+<tr class="odd">
+<td><code>/sea ship auto</code></td>
+<td>Resume autopilot.</td>
+</tr>
+<tr class="even">
+<td><code>/sea ship steer &lt;left|right&gt;</code></td>
+<td>Turn an owned ship in manual mode.</td>
+</tr>
+<tr class="odd">
+<td><code>/sea ship speed [value]</code></td>
+<td>Read or set ship speed within the server limit.</td>
+</tr>
+<tr class="even">
+<td><code>/sea ship info</code></td>
+<td>Inspect the ship and its status.</td>
+</tr>
+<tr class="odd">
+<td><code>/sea ship remove</code></td>
+<td>Remove the owned ship.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="route-editor-and-native-nodes-ports">Route editor and native
+Nodes ports</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/sea editor</code></td>
+<td>Request a private link to the SeaRoutes graph editor.</td>
+</tr>
+<tr class="even">
+<td><code>/sea editor status</code></td>
+<td>Inspect the editor listener and its public URL status.</td>
+</tr>
+<tr class="odd">
+<td><code>/sea editor restart</code></td>
+<td>Restart the editor listener.</td>
+</tr>
+<tr class="even">
+<td><code>/sea route create &lt;main|sub&gt; &lt;id&gt; [name]</code></td>
+<td>Add a main or branch route group.</td>
+</tr>
+<tr class="odd">
+<td><code>/sea port add &lt;id&gt; &lt;routeId&gt; [name]</code></td>
+<td>Add a SeaRoutes graph port at your position.</td>
+</tr>
+<tr class="even">
+<td><code>/sea wp add &lt;id&gt; &lt;routeId&gt;</code></td>
+<td>Add a waypoint at your position.</td>
+</tr>
+<tr class="odd">
+<td><code>/sea connector add &lt;id&gt; &lt;routeId&gt;</code></td>
+<td>Add a connector at your position.</td>
+</tr>
+<tr class="even">
+<td><code>/sea connect &lt;nodeA&gt; &lt;nodeB&gt;</code></td>
+<td>Link two existing graph nodes.</td>
+</tr>
+<tr class="odd">
+<td><code>/port route &lt;destination&gt;</code></td>
+<td>Preview the route, distance and estimated travel time when the
+native port bridge is enabled.</td>
+</tr>
+<tr class="even">
+<td><code>/port map [destination]</code></td>
+<td>Open a voyage preview or the current chart.</td>
+</tr>
+<tr class="odd">
+<td><code>/port sail &lt;destination&gt;</code> or
+<code>/port warp &lt;destination&gt;</code></td>
+<td>Start ship autopilot from a compatible native Nodes port when
+SeaRoutes owns those subcommands. The native port’s access rules and
+route connectivity still apply.</td>
+</tr>
+</tbody>
+</table>
+<p>A SeaRoutes graph port, a native Nodes port, and a Nodes-Extra supply
+lane are separate records. Register ports in the appropriate system.
+With the SeaRoutes bridge enabled, connect native ports to the route
+graph before trying to sail.</p>
+<h2 id="credits">Credits</h2>
+<p>The offline editor uses the Atlas.11 web assets from MilzzyNodesMap
+and the original Earth image distributed with <a
+href="https://github.com/phonon/minecraft-nodes/blob/master/dynmap/test/nodes/earth.png">phonon’s
+Minecraft Nodes project</a>.</p>
+
+</main>
+<script src="guide.js"></script>
+<script src="register-offline.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="Pixel-art mining tower">
+  <rect width="64" height="64" fill="#0b1a25" rx="10"/>
+  <rect x="5" y="5" width="54" height="54" fill="#163044"/>
+  <rect x="7" y="7" width="50" height="50" fill="#193b50"/>
+  <path fill="#6d8796" d="M27 7h10v5H27z M22 12h20v5H22z M16 17h32v5H16z"/>
+  <path fill="#e5a948" d="M18 22h28v4H18zM16 27h6v25h-6zM42 27h6v25h-6z"/>
+  <path fill="#e8c277" d="M25 26h4v26h-4zM35 26h4v26h-4z"/>
+  <path fill="#7f8f98" d="M14 52h36v5H14zM24 30h16v4H24zM24 38h16v4H24zM24 46h16v4H24z"/>
+  <path fill="#e5a948" d="M30 28h4v23h-4z"/>
+  <path fill="#efce84" d="M24 18h16v3H24z"/>
+  <path stroke="#384e5b" stroke-width="3" d="M18 27l25 24M46 27L21 51"/>
+  <rect x="27" y="11" width="10" height="4" fill="#ffc969"/>
+</svg>
