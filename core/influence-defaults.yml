@@ -1,0 +1,33 @@
+
+# Nation spheres of influence (TXZnodes).
+# Every town in a nation gives off influence that nearby towns soak up. A town joins the
+# sphere of whichever nation influences it most, which can be a foreign nation.
+# Ported from Spheres Of Influence For Towny by Goosius (GooseWareMC, GPL-3.0).
+# Use /influence reload after editing.
+influence:
+  enabled: true
+  # Minutes between recalculations.
+  intervalMinutes: 7
+  # Tell a town's online residents when it moves into or out of a foreign sphere.
+  announceChanges: true
+  # Furthest distance, in blocks, between two town homes for influence to reach.
+  maxRange: 3000
+  # Influence weakens in steps: multiplier = 1 / (1 + floor(distance / incrementRange)) ^ exponent.
+  # 200 and 1 give 0-199 blocks x1, 200-399 x1/2, 400-599 x1/3 and so on. incrementRange 0 turns it off.
+  dropOff:
+    incrementRange: 200
+    exponent: 1
+  # Base power of a source town: every value is added together.
+  power:
+    perTownResident: 1
+    perTownChunk: 0.05
+    perNationResident: 0.01
+    perNationChunk: 0.0005
+  multipliers:
+    # Applies to every capital.
+    capital: 1.4
+    # Only the first of these that applies is used, in this order.
+    selfInfluence: 2
+    sameNation: 1.5
+    allied: 1.2
+    enemy: 0.4
