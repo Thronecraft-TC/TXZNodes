@@ -31,6 +31,7 @@ public final class NodesLink {
     private static volatile NodesLink active;
     private final JavaPlugin nodesPlugin;
     private volatile String lastWarSnapshot;
+    private volatile Stamp lastInfluence;
     private final SnapshotFile world;
     private final SnapshotFile towns;
     private final Path drafts;
@@ -231,10 +232,37 @@ public final class NodesLink {
             } catch (RuntimeException e) {
                 logger.log(Level.WARNING, "Could not refresh viewer war systems; keeping last good data", e);
             }
+            publishInfluence(web);
         } finally {
             refreshing.set(false);
         }
     }
+
+    /**
+     * Spheres of influence written by the TXZnodes core as influence.json in its data folder.
+     * Missing on other cores, in which case the viewer keeps its normal nation colours.
+     */
+    private void publishInfluence(WebServer web) {
+        Path file = nodesPlugin.getDataFolder().toPath().resolve("influence.json");
+        try {
+            if (Files.notExists(file)) return;
+            Stamp now = stamp(file);
+            if (now.equals(lastInfluence)) return;
+            if (now.size() > maxBytes) throw new IOException("influence.json is larger than the snapshot limit");
+            var parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+            if (!parsed.isJsonObject() || !parsed.getAsJsonObject().has("towns")
+                    || !parsed.getAsJsonObject().get("towns").isJsonObject()) throw new IOException("Expected a towns object");
+            web.put("/data/nodes/influence.json", JSON.toJson(parsed), JSON_TYPE);
+            lastInfluence = now;
+        } catch (IOException | RuntimeException e) {
+            if (!Objects.equals(e.getMessage(), lastInfluenceProblem)) {
+                logger.warning("NodesMap could not read influence.json: " + Objects.toString(e.getMessage(), e.getClass().getSimpleName()));
+                lastInfluenceProblem = e.getMessage();
+            }
+            lastInfluence = null;
+        }
+    }
+    private volatile String lastInfluenceProblem;
 
     public static String worldJson() {
         var link = active;

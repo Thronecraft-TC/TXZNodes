@@ -54,7 +54,7 @@
   // ---------------------------------------------------------------- state
   const S = {
     info: null,
-    world: null, state: null, live: null, features: null, warSystems: null,
+    world: null, state: null, live: null, features: null, warSystems: null, influence: null,
     versions: {},
     players: [],
     clockOffset: 0,
@@ -256,6 +256,8 @@
     await poll();
     await pollWarSystems();
     setInterval(pollWarSystems, 5000);
+    await pollInfluence();
+    setInterval(pollInfluence, 15000);
     tileLayer.addTo(map);
     pollPlayers();
     setInterval(pollPlayers, 2000);
@@ -298,6 +300,28 @@
       // Older NodesMap / Nodes builds do not expose this endpoint.
       // Keep their legacy live.json panel working.
     }
+  }
+
+  /** Spheres of influence from the TXZnodes core; older cores simply have no such file. */
+  async function pollInfluence() {
+    try {
+      const latest = await getJSON("data/nodes/influence.json");
+      if (!latest || latest.generatedAt === S.influence?.generatedAt) return;
+      S.influence = latest;
+      styleTerritories(); drawBorders();
+    } catch { /* not exported by this core */ }
+  }
+
+  /** Influence row for a town, if the core exported one. */
+  function townInfluence(t) {
+    const row = t && S.influence && S.influence.towns && S.influence.towns[t.name];
+    return row && typeof row === "object" ? row : null;
+  }
+  /** The nation a town is drawn as on the nations map: its sphere nation if a foreign one dominates it. */
+  function sphereNation(t) {
+    const row = townInfluence(t);
+    if (row && row.foreign && row.sphere && S.nations.has(row.sphere)) return row.sphere;
+    return t ? t.nation : null;
   }
 
   async function pollPlayers() {
@@ -446,7 +470,14 @@
       return { fill: !!town, fillColor: town ? town.color : "#000", fillOpacity: town ? 0.08 : 0, color: town ? shade(town.color, 0.25) : "rgba(255,255,255,0.18)", weight: 1, opacity: 0.8 };
     }
     if (mode === "towns" && town) { fill = town.color; stroke = shade(town.color, -0.25); }
-    if (mode === "nations" && town) { fill = nationColor(town) || town.color; op = nationColor(town) ? 0.48 : 0.25; stroke = shade(fill, -0.3); }
+    if (mode === "nations" && town) {
+      const sphere = sphereNation(town), sc = sphere && S.nations.get(sphere)?.color;
+      fill = sc || town.color; op = sc ? 0.48 : 0.25; stroke = shade(fill, -0.3);
+      if (sphere && sphere !== town.nation && sc) {
+        // In a foreign sphere: that nation's colour, with the town's own nation (or town) colour as a faint stripe.
+        return { fill: showFill, fillColor: stripe(sc, nationColor(town) || town.color, 0.35), fillOpacity: 0.55, color: stroke, weight, opacity: 1 };
+      }
+    }
     if (mode === "diplomacy") {
       const me = S.towns.get(prefs.diploTown);
       if (me && town) {
@@ -498,8 +529,9 @@
     const byNation = prefs.mode === "nations";
     const groups = new Map();
     for (const t of S.towns.values()) {
-      const key = byNation && t.nation ? "n:" + t.nation : "t:" + t.name;
-      const color = byNation && t.nation ? nationColor(t) : t.color;
+      const shown = byNation ? sphereNation(t) : null;
+      const key = shown ? "n:" + shown : "t:" + t.name;
+      const color = shown ? (S.nations.get(shown)?.color || t.color) : t.color;
       if (!groups.has(key)) groups.set(key, { color, ids: [] });
       groups.get(key).ids.push(...t.territories);
     }
@@ -1229,6 +1261,7 @@
         ${t.captured?.length ? `<dt>Occupying</dt><dd>${t.captured.length}</dd>` : ""}
         ${t.claims ? `<dt>Claims</dt><dd>${t.claims[0]} / ${t.claims[1]}</dd>` : ""}
       </dl>
+      ${influenceSection(t)}
       ${t.allies.length ? `<div class="section-h">Allies</div><div class="chips">${t.allies.map(townChip).join("")}</div>` : ""}
       ${t.enemies.length ? `<div class="section-h">At war with</div><div class="chips">${t.enemies.map(townChip).join("")}</div>` : ""}
       ${t.vassals?.length ? `<div class="section-h">Vassals</div><div class="chips">${t.vassals.map(townChip).join("")}</div>` : ""}
@@ -1239,6 +1272,16 @@
       const home = S.terr.get(t.home);
       if (home) map.flyTo(chunkCenter(home.core[0], home.core[1]), Math.max(map.getZoom(), -2));
     }
+  }
+
+  function influenceSection(t) {
+    const row = townInfluence(t);
+    if (!row || !Array.isArray(row.influences) || !row.influences.length) return "";
+    const top = row.influences.slice(0, 5).map((i) => `<dt>${S.nations.has(i.nation) ? nationChip(i.nation) : esc(String(i.nation))}</dt><dd>${Number(i.value) || 0}</dd>`).join("");
+    const note = row.foreign
+      ? `<div class="info-sub">In ${nationChip(row.sphere)}'s sphere of influence</div>`
+      : `<div class="info-sub">In its own nation's sphere</div>`;
+    return `<div class="section-h">Influence</div>${t.nation || row.foreign ? note : ""}<dl class="kv">${top}</dl>`;
   }
 
   function showNation(name, fly = false) {
