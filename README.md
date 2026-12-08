@@ -1,4 +1,55 @@
-# Auroria Nodes
+# TXZnodes
+
+TXZnodes is a fork of [Auroria Nodes](https://github.com/Auroria-Productions/Auroria-Nodes) (itself a fork of Phonon's Nodes) with **nation spheres of influence** built into the core, and a matching [MilzzyNodesMap](https://github.com/Auroria-Productions/Nodesmap-) that shows them.
+
+## Spheres of influence
+
+Nations compete for towns without a war. Every town in a nation gives off influence that nearby towns soak up. A town joins the sphere of whichever nation influences it most, and that can be a foreign nation.
+
+- **Power** comes from the town's residents (1 each) and claimed chunks (0.05 each), plus a small bonus from the size of its nation.
+- **Capitals** project 40% more.
+- **Allies** pull 20% harder on each other's towns, and **enemies** 60% less.
+- **Distance** weakens influence in 200-block steps, out to 3000 blocks.
+- Every value is in the `influence:` section of `plugins/milzzynodes/config.yml`. Spheres update every 7 minutes.
+
+Being in a foreign sphere never changes ownership, claims or membership. It shows on the map and in commands, and online residents are told when their town moves in or out of one.
+
+| Command | What it does |
+| --- | --- |
+| `/influence town [name]` | The nations influencing a town, strongest first. |
+| `/influence nation [name]` | Towns a nation has gained from others or lost to them. |
+| `/influence recalculate` | Staff: recalculate now. |
+| `/influence reload` | Staff: reload the `influence:` settings. |
+
+`/nodes influence ...` and the `/soi` alias work too. Permissions: `nodes.command.influence` (everyone) and `nodes.influence.admin` (op).
+
+**On the map:** in *Nations* mode, a town in a foreign sphere is drawn in that nation's colour, striped with its own, and nation borders follow the spheres. Town panels list the strongest influences. The map reads `plugins/milzzynodes/influence.json`, which the core rewrites after each recalculation.
+
+Other plugins can read `phonon.nodes.influence.InfluenceSystem.sphereOf(townName)` and `influencesOn(townName)`.
+
+## Install
+
+1. Use Paper 1.21.x (upstream verified 1.21.11) or 26.3, with Java 21+ and Vault.
+2. Put `dist/milzzynodes.jar` in `plugins/`, replacing any other Nodes core jar.
+3. For the map, put `dist/milzzynodesmap.jar` in `plugins/`, replacing any other NodesMap jar.
+4. Start the server. On an existing install, the influence settings are added to the end of `config.yml`, and the old file is kept as `config.yml.before-influence`.
+
+## Build
+
+- Core: `bash build.sh` → `build/milzzynodes.jar` (runs the tests, including `InfluenceMathTest`).
+- Map: `bash nodesmap/build-map.sh` → `nodesmap/build/milzzynodesmap.jar`.
+
+The influence code is in `core/src/phonon/nodes/influence/`, and the defaults are in `core/influence-defaults.yml`. Map changes are in `nodesmap/milzzynodesmap/src/phonon/nodesmap/compat/NodesLink.java` and `nodesmap/milzzynodesmap/web/app.js`.
+
+## Credits and licence
+
+- Influence rules ported from [Spheres Of Influence For Towny](https://github.com/GooseWareMC/SpheresOfInfluenceForTowny) by Goosius (GooseWareMC), GPL-3.0.
+- Core and map by Auroria Productions (FwMilzz, Ginjer), on Nodes by Phonon. Both GPL-3.0.
+- TXZnodes is released under the GNU General Public License v3.0, the same as everything it is built from. See [LICENSE.md](LICENSE.md).
+
+---
+
+# Upstream: Auroria Nodes
 
 Auroria Nodes is Auroria Productions’ fork of Phonon’s Minecraft town and nation plugin, maintained by FwMilzz and Ginjer. Players claim territories, collect local resources, negotiate alliances and fight wars. Staff can referee one-life key-point battles, manage claims and configure how towns earn and spend their income.
 
